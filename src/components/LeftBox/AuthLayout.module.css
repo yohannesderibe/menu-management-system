@@ -1,0 +1,16 @@
+/* AuthLayout.module.css */
+.mobileBackground {
+  background-image: url(/group.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: #3CA32B;
+}
+
+.desktopPanel {
+  background-image: url(/boxes.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: #3CA32B;
+  padding: 181px 104px 84px 104px;
+  border-radius: 16px;
+}

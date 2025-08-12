@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "photo": "/images/spicy_chai_latte.jpg",
+    "name": "Spicy Chai Latte",
+    "ingredients": "A warm blend of black tea, cinnamon, ginger, and chili pepper.",
+    "category": "Hot Beverages",
+    "price": 220,
+    "status": "Unavailable"
+  },
+  {
+    "id": 2,
+    "photo": "/images/cinnamon_mocha.jpg",
+    "name": "Cinnamon Mocha Delight",
+    "ingredients": "Espresso, cocoa powder, and cinnamon.",
+    "category": "Hot Beverages",
+    "price": 450,
+    "status": "Available",
+    "special": true
+  },
+  {
+    "id": 3,
+    "photo": "/images/iced_coffee.jpg",
+    "name": "Iced Coffee",
+    "ingredients": "Cold brew coffee served over ice.",
+    "category":"cold Drink",
+    "price": 150,
+    "status":"Unavailable",
+    "special":true
+  },
+  {
+    "id": 4,
+    "photo": "/images/spicy_chai_latte.jpg",
+    "name": "Spicy Chai Latte",
+    "ingredients": "A warm blend of black tea, cinnamon, ginger, and chili pepper.",
+    "category": "Hot Beverages",
+    "price": 220,
+    "status": "Unavailable"
+  },
+  {
+    "id": 5,
+    "photo": "/images/cinnamon_mocha.jpg",
+    "name": "Cinnamon Mocha Delight",
+    "ingredients": "Espresso, cocoa powder, and cinnamon.",
+    "category": "Hot Beverages",
+    "price": 450,
+    "status": "Available",
+    "special": true
+  },
+  {
+    "id": 6,
+    "photo": "/images/iced_coffee.jpg",
+    "name": "Iced Coffee",
+    "ingredients": "Cold brew coffee served over ice.",
+    "category":"cold Drink",
+    "price": 150,
+    "status":"Unavailable",
+    "special":true
+  }
+]

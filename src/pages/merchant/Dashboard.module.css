@@ -1,0 +1,105 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.topBar {
+  padding: 1rem 0;
+}
+
+.banner {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  position: relative;
+  height: 12rem;
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  background-size: cover;
+  background-position: center;
+  color: white;
+ background-image: var(--banner-image);
+   background-image: url("../../assets/banner.png");
+
+
+}
+
+.bannerContent {
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  max-width: 80%;
+}
+
+.greeting {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.welcomeTitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.welcomeMessage {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .statGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .statGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.chartGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .chartGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.chartContainer {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.chartTitle {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.loading,
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.25rem;
+}
+
+.error {
+  color: #ef4444;
+} 

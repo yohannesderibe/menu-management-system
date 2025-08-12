@@ -1,0 +1,26 @@
+/* EditCategoryModal.module.css */
+.previewImage {
+  height: 80px;
+  width: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.uploadLabel {
+  display: inline-block;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.uploadInput {
+  display: none;
+}
+
+.dialogContent {
+  padding: 20px;
+}
+
+.dialogActions {
+  padding: 16px 24px;
+}

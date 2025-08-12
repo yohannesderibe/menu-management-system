@@ -1,0 +1,32 @@
+/* MerchantStyles.css */
+.gray-background {
+  background-color: #f5f5f5; /* Light gray */
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.flex-row {
+  display: flex;
+  gap: 10px;
+}
+
+.input-label {
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.input-field {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+/* SignIn.css */
+.button1 {
+  background-color: rgba(60, 163, 43, 1);
+}
+
+.login-button:hover {
+  background-color: #3c8f2b; /* darker green hover */
+}

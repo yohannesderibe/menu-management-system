@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "photo": "https://source.unsplash.com/60x60/?breakfast",
+    "name": "Breakfast",
+    "description": "Breakfast",
+    "addedOn": "June 12, 2025",
+    "status": "Inactive"
+  },
+  {
+    "id": 2,
+    "photo": "https://source.unsplash.com/60x60/?coffee",
+    "name": "Hot Drinks",
+    "description": "Hot Drinks",
+    "addedOn": "July 19, 2025",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "photo": "https://source.unsplash.com/60x60/?juice",
+    "name": "Cold Beverages",
+    "description": "Cold Beverages",
+    "addedOn": "June 28, 2025",
+    "status": "Active"
+  },
+  {
+    "id": 4,
+    "photo": "https://source.unsplash.com/60x60/?lunch",
+    "name": "Lunch",
+    "description": "Lunch",
+    "addedOn": "July 5, 2025",
+    "status": "Active"
+  },
+  {
+    "id": 5,
+    "photo": "https://source.unsplash.com/60x60/?dinner",
+    "name": "Dinner",
+    "description": "Dinner",
+    "addedOn": "June 10, 2025",
+    "status": "Active"
+  }
+]
