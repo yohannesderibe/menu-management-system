@@ -1,0 +1,16 @@
+[
+  {
+    "id": "admin_001",
+    "email": "Admin@example.com",
+    "password": "Admin123",
+    "name": "Admin User",
+    "role": "Admin"
+  },
+  {
+    "id": "Merchant_001",
+    "email": "Mrchant@example.com",
+    "password": "Mert123",
+    "name": "Merchant User",
+    "role": "Merchant"
+  }
+]

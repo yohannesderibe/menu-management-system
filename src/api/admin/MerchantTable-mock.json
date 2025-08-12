@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "logo": "/logos/celavie.png",
+    "name": "Celavie Chicken and Burgers",
+    "contactPerson": "Girma Lemma",
+    "contactInfo": "+251 912345680",
+    "addedOn": "2025-06-12",
+    "status": "Inactive"
+  },
+  {
+    "id": 2,
+    "logo": "/logos/dukamo.png",
+    "name": "Dukamo Coffee",
+    "contactPerson": "Daniel Ambachew",
+    "contactInfo": "+251 932345681",
+    "addedOn": "2025-07-19",
+    "status": "Active"
+  }
+]

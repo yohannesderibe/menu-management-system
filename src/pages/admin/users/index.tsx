@@ -1,0 +1,173 @@
+// src/pages/UsersPage.tsx
+import React, { useEffect, useMemo, useState } from "react";
+import ReusableTable from "../../../components/table/table"; // your existing table wrapper
+import { fetchUsers, updateUser, addUser, deleteUser } from "../../../api/admin/users/users";
+import type  User  from "../../../types/user";
+import SearchBar from "../../../components/users/SearchBar";
+import Pagination from "../../../components/users/Pagination";
+import UserRow from "../../../components/users/UserRow";
+import UserModal from "../../../components/users/UserModal";
+import { v4 as uuidv4 } from "uuid";
+
+const Users: React.FC = () => {
+  const [data, setData] = useState<User[]>([]);
+  const [, setLoading] = useState(false);
+
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  const [isModalOpen, setModalOpen] = useState(false);
+  const [editingUser, setEditingUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      setLoading(true);
+      const users = await fetchUsers();
+      setData(users);
+      setLoading(false);
+    })();
+  }, []);
+
+  // search filter: prioritize full name, but also match phone/email/role
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return data;
+    return data.filter((u) => {
+      const full = `${u.firstName} ${u.lastName}`.toLowerCase();
+      return (
+        full.includes(q) ||
+        (u.phone || "").toLowerCase().includes(q) ||
+        (u.email || "").toLowerCase().includes(q) ||
+        (u.role || "").toLowerCase().includes(q) ||
+        (u.username || "").toLowerCase().includes(q)
+      );
+    });
+  }, [data, query]);
+
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  useEffect(() => {
+    if (page > totalPages) setPage(totalPages);
+  }, [totalPages, page]);
+
+  const pageData = useMemo(() => {
+    const start = (page - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+  }, [filtered, page, pageSize]);
+
+  const handleOpenAdd = () => {
+    setEditingUser(null);
+    setModalOpen(true);
+  };
+
+  const handleEdit = (u: User) => {
+    setEditingUser(u);
+    setModalOpen(true);
+  };
+
+  const handleToggleStatus = async (id: string) => {
+    const found = data.find((d) => d.id === id);
+    if (!found) return;
+    const newStatus = found.status === "Active" ? "Inactive" : "Active";
+    const updated = await updateUser(id, { status: newStatus });
+    setData((prev) => prev.map((p) => (p.id === id ? updated : p)));
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("Delete this user?")) return;
+    await deleteUser(id);
+    setData((prev) => prev.filter((p) => p.id !== id));
+  };
+
+  const handleSave = async (payload: Partial<User>) => {
+    if (editingUser) {
+      // update
+      const updated = await updateUser(editingUser.id, payload);
+      setData((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+    } else {
+      // add
+      const newUser: User = {
+        id: uuidv4(),
+        firstName: payload.firstName || "",
+        lastName: payload.lastName || "",
+        username: payload.username || `${payload.firstName?.toLowerCase()}.${payload.lastName?.toLowerCase()}`,
+        email: payload.email || "",
+        phone: payload.phone || "",
+        role: payload.role || "Admin",
+        status: (payload as any).status || "Active",
+        createdAt: new Date().toISOString(),
+        avatarUrl: "/images/avatar-placeholder-1.png",
+        address: payload.address || "",
+      };
+      const added = await addUser(newUser);
+      setData((prev) => [added, ...prev]);
+      // reset to first page so new user is visible
+      setPage(1);
+    }
+  };
+
+  const columns = [
+    { key: "name", label: "User Full Name", align: "left" as const },
+    { key: "role", label: "Role", align: "left" as const },
+    { key: "phone", label: "Phone Number", align: "left" as const },
+    { key: "email", label: "Email", align: "left" as const },
+    { key: "createdAt", label: "Added On", align: "left" as const },
+    { key: "status", label: "Status", align: "center" as const },
+    { key: "actions", label: "Actions", align: "right" as const },
+  ];
+
+  return (
+    <div className="p-6">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-4">
+      
+          <SearchBar query={query} onChange={setQuery} />
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button onClick={handleOpenAdd} className="px-4 py-2 bg-green-600 text-white rounded">
+            + Add New User
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <ReusableTable columns={columns} data={pageData} renderRow={(row, idx) => {
+          // row is a User because pageData contains users
+          const user = row as User;
+          return (
+            <UserRow
+              key={user.id}
+              user={user}
+              index={idx}
+              onEdit={handleEdit}
+              onToggleStatus={handleToggleStatus}
+              onDelete={handleDelete}
+            />
+          );
+        }} />
+      </div>
+
+      <Pagination
+        page={page}
+        pageSize={pageSize}
+        total={total}
+        onPageChange={setPage}
+        onPageSizeChange={(s) => {
+          setPageSize(s);
+          setPage(1);
+        }}
+      />
+
+      <UserModal
+        open={isModalOpen}
+        onClose={() => setModalOpen(false)}
+        initial={editingUser ?? undefined}
+        onSave={handleSave}
+        isEdit={Boolean(editingUser)}
+      />
+    </div>
+  );
+};
+export default Users;

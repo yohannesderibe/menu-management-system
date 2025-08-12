@@ -1,0 +1,94 @@
+[
+  {
+    "id": "1",
+    "firstName": "leul",
+    "lastName": "Asefa",
+    "username": "biktu",
+    "email": "biktu@example.com",
+    "phone": "+251911000001",
+    "role": "Admin",
+    "status": "Active",
+    "createdAt": "2024-06-01T10:00:00.000Z",
+    "avatarUrl": "/images/avatar-placeholder-1.png",
+    "address": "Addis Ababa"
+  },
+  {
+    "id": "2",
+    "firstName": "bruick",
+    "lastName": "Bekele",
+    "username": "samrawit",
+    "email": "samrawit@example.com",
+    "phone": "+251911000002",
+    "role": "Merchant Support",
+    "status": "Active",
+    "createdAt": "2024-05-20T12:00:00.000Z",
+    "avatarUrl": "/images/avatar-placeholder-2.png",
+    "address": "Bole"
+  },
+  {
+    "id": "3",
+    "firstName": "eyobe",
+    "lastName": "Kebede",
+    "username": "abebe",
+    "email": "abebe@example.com",
+    "phone": "+251911000003",
+    "role": "Super Admin",
+    "status": "Inactive",
+    "createdAt": "2024-01-10T09:00:00.000Z",
+    "avatarUrl": "/images/avatar-placeholder-3.png",
+    "address": "Yeka"
+  },
+  {
+    "id": "4",
+    "firstName": "adna",
+    "lastName": "Tadesse",
+    "username": "marta",
+    "email": "marta@example.com",
+    "phone": "+251911000004",
+    "role": "Admin",
+    "status": "Active",
+    "createdAt": "2024-03-18T08:30:00.000Z",
+    "avatarUrl": "/images/avatar-placeholder-4.png",
+    "address": "Nifas Silk"
+  },
+  {
+    "id": "5",
+    "firstName": "Samrawit",
+    "lastName": "Bekele",
+    "username": "samrawit",
+    "email": "samrawit@example.com",
+    "phone": "+251911000002",
+    "role": "Merchant Support",
+    "status": "Active",
+    "createdAt": "2024-05-20T12:00:00.000Z",
+    "avatarUrl": "/images/avatar-placeholder-2.png",
+    "address": "Bole"
+  },
+  {
+    "id": "6",
+    "firstName": "Abebe",
+    "lastName": "Kebede",
+    "username": "abebe",
+    "email": "abebe@example.com",
+    "phone": "+251911000003",
+    "role": "Super Admin",
+    "status": "Inactive",
+    "createdAt": "2024-01-10T09:00:00.000Z",
+    "avatarUrl": "/images/avatar-placeholder-3.png",
+    "address": "Yeka"
+  },
+  {
+    "id": "7",
+    "firstName": "Marta",
+    "lastName": "Tadesse",
+    "username": "marta",
+    "email": "marta@example.com",
+    "phone": "+251911000004",
+    "role": "Admin",
+    "status": "Active",
+    "createdAt": "2024-03-18T08:30:00.000Z",
+    "avatarUrl": "/images/avatar-placeholder-4.png",
+    "address": "Nifas Silk"
+  }
+]
+ 
