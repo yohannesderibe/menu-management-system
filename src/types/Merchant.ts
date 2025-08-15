@@ -24,3 +24,18 @@ export interface Merchant {
   contactInfo?: string;   // Alias for mobilePhone
   name?: string;         // Alias for businessName
 }
+
+export interface MerchantsData {
+  items: Merchant[];
+  totalCount: number;
+}
+
+
+export interface MerchantTableProps {
+  merchants: MerchantsData;
+  setMerchants: React.Dispatch<React.SetStateAction<MerchantsData>>;
+  currentPage: number;
+  setCurrentPage: (page: number) => void;
+  pageSize?: number;
+  setPageSize?: (size: number) => void;
+}

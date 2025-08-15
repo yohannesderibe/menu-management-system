@@ -212,10 +212,11 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Sidebar from '../components/bars/Sidebar';
 import TopBar from '../components/bars/TopBar';
 import ProtectedRoute from './ProtectedRoute';
+import {DashboardLayoutProps} from '../types/route';
 
 // Type definitions for cleaner code
-type Role = 'admin' | 'merchant';
-type LazyComponent = React.LazyExoticComponent<React.ComponentType<any>>;
+ Role = 'SuperAdmin'|'admin' | 'merchant';
+//  LazyComponent = React.LazyExoticComponent<React.ComponentType<any>>;
 
 // Lazy-loaded Auth Pages
 const SignIn = lazy(() => import('../pages/auth/SignIn'));
@@ -251,27 +252,27 @@ const RoleDash = lazy(()=> import('../pages/admin/roles/index'))
 
 
 
-interface DashboardLayoutProps {
-  children: React.ReactNode;
-  role: Role;
-}
+// interface DashboardLayoutProps {
+//   children: React.ReactNode;
+//   role: Role;
+// }
 
-const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, role }) => {
+const DashboardLayout = ({ children, role }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className="h-screen w-screen flex flex-col overflow-hidden">
       <TopBar 
         onMenuClick={() => setSidebarOpen(!sidebarOpen)} 
-        style={role === 'admin' ? { marginLeft: '18rem' } : undefined}
+        style={role === 'SuperAdmin' ? { marginLeft: '18rem' } : undefined}
       />
       <div className="flex flex-1 overflow-hidden">
-        {role === 'admin' && (
+        {role === 'SuperAdmin' && (
           <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         )}
         <main
           className={`flex-1 overflow-y-auto bg-gray-50 p-4 mt-16 ${
-            role === 'admin' ? 'lg:ml-72' : ''
+            role === 'SuperAdmin' ? 'lg:ml-72' : ''
           }`}
         >
           {children}
@@ -281,12 +282,12 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, role }) => 
   );
 };
 
-interface ProtectedRouteWrapperProps {
-  role: Role;
-  component: LazyComponent;
-}
+// interface ProtectedRouteWrapperProps {
+//   role: Role;
+//   component: LazyComponent;
+// }
 
-const ProtectedRouteWrapper: React.FC<ProtectedRouteWrapperProps> = ({ 
+const ProtectedRouteWrapper = ({ 
   role, 
   component: Component 
 }) => (
@@ -297,13 +298,13 @@ const ProtectedRouteWrapper: React.FC<ProtectedRouteWrapperProps> = ({
   </ProtectedRoute>
 );
 
-const AppRoutes: React.FC = () => {
+const AppRoutes = () => {
 
   return (
     <Suspense fallback={<div className="flex justify-center items-center h-screen">Loading...</div>}>
       <Routes>
         {/* Public Auth Routes */}
-        {/* <Route path="/" element={<SignIn />} /> */}
+        <Route path="/" element={<SignIn />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/login" element={<SignIn />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -314,19 +315,19 @@ const AppRoutes: React.FC = () => {
         {/* Admin Routes */}
         <Route 
           path="/admin-dash" 
-          element={<ProtectedRouteWrapper role="admin" component={AdminDash} />} 
+          element={<ProtectedRouteWrapper role="SuperAdmin" component={AdminDash} />} 
         />
         <Route 
           path="/admin-merchant" 
-          element={<ProtectedRouteWrapper role="admin" component={MerchantSideBar} />} 
+          element={<ProtectedRouteWrapper role="SuperAdmin" component={MerchantSideBar} />} 
         />
         <Route 
           path="/business-details" 
-          element={<ProtectedRouteWrapper role="admin" component={BusinessDetails} />} 
+          element={<ProtectedRouteWrapper role="SuperAdmin" component={BusinessDetails} />} 
         />
         <Route 
           path="/address-and-contact" 
-          element={<ProtectedRouteWrapper role="admin" component={AddressAndContact} />} 
+          element={<ProtectedRouteWrapper role="SuperAdmin" component={AddressAndContact} />} 
         />
 
         {/* Merchant Routes */}
@@ -351,20 +352,20 @@ const AppRoutes: React.FC = () => {
           element={<ProtectedRouteWrapper role="merchant" component={MerchantTable} />} 
         />
         <Route path='/admins-qr:id' 
-        element ={<ProtectedRouteWrapper role="admin" component={QrCode}/>} 
+        element ={<ProtectedRouteWrapper role="SuperAdmin" component={QrCode}/>} 
         />
 
 
 
  <Route path='/users' 
-        element ={<ProtectedRouteWrapper role="admin" component={UserDash}/>} 
+        element ={<ProtectedRouteWrapper role="SuperAdmin" component={UserDash}/>} 
         />
 
 
 
         
  <Route path='/roles' 
-        element ={<ProtectedRouteWrapper role="admin" component={RoleDash}/>} 
+        element ={<ProtectedRouteWrapper role="SuperAdmin" component={RoleDash}/>} 
         />
 
 

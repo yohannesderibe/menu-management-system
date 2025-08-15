@@ -42,11 +42,14 @@ if (login) {
 
 //  await login(email, password); // This stores both user + token properly
 
-const role = response.user.role;
-if (role === 'Admin') {
+const roleRaw = response.user.role;
+const role = (roleRaw || '').toLowerCase();
+if (role === 'superadmin') {
   navigate('/admin-dash');
-} else if (role === 'Merchant') {
+} else if (role === 'merchant') {
   navigate('/merchant-dash');
+} else if (role === 'admin') {
+  setError('Admin role is not supported yet');
 } else {
   setError('Unknown user role');
 }

@@ -1,6 +1,6 @@
 import  { useEffect, useState } from "react";
 import { fetchMerchants } from "../../../api/admin/MerchantTable";
-import  MerchantTable from "../../../components/table/merchantTable.tsx/MerchantTable";
+import  MerchantTable from "../../../components/table/merchantTable/MerchantTable";
 import { useNavigate } from "react-router-dom";
 // import { useLocation } from 'react-router-dom';
 
@@ -128,7 +128,7 @@ const setMerchants = (updater: any) => {
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
             pageSize={pageSize}
-            setPageSize={setPageSize}
+            setPageSize={(size: number) => setPageSize(size)}
           />
           {error && <p className="text-red-500">{error}</p>}
         </>

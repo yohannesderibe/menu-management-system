@@ -1,4 +1,4 @@
-export interface Merchant {
+export interface MerchantSimple {
   id: string;
   imageUrl: string;
   name: string;
@@ -11,15 +11,15 @@ export interface Merchant {
 
 interface Props {
   merchants: {
-    items: Merchant[];
+    items: MerchantSimple[];
     totalCount: number;
   };
   setMerchants: React.Dispatch<
     React.SetStateAction<{
-      items: Merchant[];
+      items: MerchantSimple[];
       totalCount: number;
     }>
   >;
   currentPage: number;
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
-} 
+}
