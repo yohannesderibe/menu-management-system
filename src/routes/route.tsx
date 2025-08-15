@@ -303,7 +303,7 @@ const AppRoutes: React.FC = () => {
     <Suspense fallback={<div className="flex justify-center items-center h-screen">Loading...</div>}>
       <Routes>
         {/* Public Auth Routes */}
-        <Route path="/" element={<SignIn />} />
+        {/* <Route path="/" element={<SignIn />} /> */}
         <Route path="/signin" element={<SignIn />} />
         <Route path="/login" element={<SignIn />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
