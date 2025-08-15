@@ -1,7 +1,7 @@
 // src/pages/UsersPage.tsx
 import React, { useEffect, useMemo, useState } from "react";
 import ReusableTable from "../../../components/table/table"; // your existing table wrapper
-import { fetchUsers, updateUser, addUser, deleteUser } from "../../../api/admin/users/users";
+import { fetchUsers, updateUser, addUser, deleteUser, setUserStatus } from "../../../api/admin/users/users";
 import type  User  from "../../../types/user";
 import SearchBar from "../../../components/users/SearchBar";
 import Pagination from "../../../components/users/Pagination";
@@ -29,9 +29,14 @@ const Users: React.FC = () => {
     })();
   }, []);
 
-  // search filter: prioritize full name, but also match phone/email/role
+      // search filter: prioritize full name, but also match phone/email/role
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
+    // Ensure data is always an array before filtering
+    if (!Array.isArray(data)) {
+      console.warn('Users data is not an array:', data);
+      return [];
+    }
     if (!q) return data;
     return data.filter((u) => {
       const full = `${u.firstName} ${u.lastName}`.toLowerCase();
@@ -39,7 +44,7 @@ const Users: React.FC = () => {
         full.includes(q) ||
         (u.phone || "").toLowerCase().includes(q) ||
         (u.email || "").toLowerCase().includes(q) ||
-        (u.role || "").toLowerCase().includes(q) ||
+        String(u.role || "").toLowerCase().includes(q) ||
         (u.username || "").toLowerCase().includes(q)
       );
     });
@@ -69,9 +74,15 @@ const Users: React.FC = () => {
   const handleToggleStatus = async (id: string) => {
     const found = data.find((d) => d.id === id);
     if (!found) return;
-    const newStatus = found.status === "Active" ? "Inactive" : "Active";
-    const updated = await updateUser(id, { status: newStatus });
-    setData((prev) => prev.map((p) => (p.id === id ? updated : p)));
+    const isActive = found.status !== "Active"; // toggle target
+
+    // Call the dedicated status endpoint (PATCH with query param)
+    await setUserStatus(id, isActive);
+
+    // Optimistically update local state
+    setData((prev) => prev.map((p) => (
+      p.id === id ? { ...p, status: isActive ? "Active" : "Inactive" } : p
+    )));
   };
 
   const handleDelete = async (id: string) => {
@@ -81,29 +92,45 @@ const Users: React.FC = () => {
   };
 
   const handleSave = async (payload: Partial<User>) => {
-    if (editingUser) {
-      // update
-      const updated = await updateUser(editingUser.id, payload);
-      setData((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
-    } else {
-      // add
-      const newUser: User = {
-        id: uuidv4(),
-        firstName: payload.firstName || "",
-        lastName: payload.lastName || "",
-        username: payload.username || `${payload.firstName?.toLowerCase()}.${payload.lastName?.toLowerCase()}`,
-        email: payload.email || "",
-        phone: payload.phone || "",
-        role: payload.role || "Admin",
-        status: (payload as any).status || "Active",
-        createdAt: new Date().toISOString(),
-        avatarUrl: "/images/avatar-placeholder-1.png",
-        address: payload.address || "",
-      };
-      const added = await addUser(newUser);
-      setData((prev) => [added, ...prev]);
-      // reset to first page so new user is visible
-      setPage(1);
+    try {
+      if (editingUser) {
+        // update
+        const updated = await updateUser(editingUser.id, payload);
+        setData((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+      } else {
+      // add - use role ID instead of name
+        const newUser: User = {
+          id: uuidv4(),
+          firstName: payload.firstName || "",
+          lastName: payload.lastName || "",
+          username: payload.username || `${payload.firstName?.toLowerCase()}.${payload.lastName?.toLowerCase()}`,
+          email: payload.email || "",
+          phone: payload.phone || "",
+          role: String(payload.role || ""), // This will now be the role ID
+          status: (payload as any).status || "Active",
+          createdAt: new Date().toISOString(),
+          avatarUrl: "/images/avatar-placeholder-1.png",
+          address: payload.address || "",
+        };
+        
+        // Validate role is provided
+        if (!newUser.role || newUser.role.trim() === "") {
+          throw new Error("Please select a valid role");
+        }
+        
+        const added = await addUser(newUser);
+        setData((prev) => [added, ...prev]);
+        setPage(1);
+      }
+    } catch (error: any) {
+      console.error("Error saving user:", error);
+      // Provide better error feedback
+      if (error.message?.includes("Role not found")) {
+        alert("Error: The selected role is not valid. Please choose from available roles.");
+      } else {
+        alert(`Error: ${error.message || "Failed to save user"}`);
+      }
+      throw error;
     }
   };
 

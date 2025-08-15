@@ -1,6 +1,5 @@
-import { AxiosError } from 'axios';
-// import type { Role } from '../../../types/Role';
-import { mockRolesData } from '../../data/mockRolesData';
+import type { AxiosError } from 'axios';
+import api from '../../axios';
 
 // ---------- Interfaces ----------
 
@@ -37,6 +36,19 @@ export interface Role {
   privileges?: string[];
 }
 
+export interface CreateRoleRequest {
+  roleName: string;
+  roleDescription: string;
+  createdAt: string;
+  privilegeIds: number[];
+}
+
+export interface Privilege {
+  id: number;
+  name: string;
+  description?: string;
+}
+
 // ---------- Type Guard for AxiosError ----------
 
 function isAxiosError(error: unknown): error is AxiosError {
@@ -46,55 +58,88 @@ function isAxiosError(error: unknown): error is AxiosError {
 // ---------- Mock API Implementation ----------
 
 const realApi = {
-  // ------------------- ROLES SECTION (MOCK) -----------------
+  // ------------------- ROLES SECTION (REAL) -----------------
 
   async getRoles(): Promise<Role[]> {
-    return mockRolesData;
-  },
-
-  async addRole(role: Role): Promise<MessageResponse> {
-    mockRolesData.push({
-      ...role,
-      id: mockRolesData.length ? Math.max(...mockRolesData.map(r => r.id)) + 1 : 1
-    });
-
-    return {
-      message: 'Role added successfully (mock)',
-      success: true
-    };
-  },
-
-  async deleteRole(id: number): Promise<MessageResponse> {
-    const roleIndex = mockRolesData.findIndex(role => role.id === id);
-    if (roleIndex > -1) {
-      mockRolesData.splice(roleIndex, 1);
-      console.log(`Role with ID ${id} has been removed from mock data`);
+    try {
+      const res = await api.get('/Role/all');
+      const raw = Array.isArray(res.data) ? res.data : [];
+      // Map backend fields to UI Role shape
+      const mapped: Role[] = raw.map((r: any) => {
+        const rawPriv = r.privileges ?? r.privilegeNames ?? r.privilegesList ?? [];
+        let privNames: string[] = [];
+        if (Array.isArray(rawPriv)) {
+          if (rawPriv.length > 0 && typeof rawPriv[0] === 'object') {
+            privNames = rawPriv.map((p: any) => p?.name ?? p?.privilegeName ?? String(p));
+          } else if (rawPriv.length > 0 && typeof rawPriv[0] === 'number') {
+            privNames = rawPriv.map((n: number) => String(n));
+          } else {
+            privNames = rawPriv.map((x: any) => String(x));
+          }
+        }
+        return {
+          id: r.id ?? r.roleId ?? r.Id ?? 0,
+          name: r.name ?? r.roleName ?? '',
+          description: r.description ?? r.roleDescription ?? '',
+          createdAt: r.createdAt ?? r.CreatedAt ?? new Date().toISOString(),
+          status: r.status ?? r.Status,
+          privileges: privNames,
+        };
+      });
+      return mapped;
+    } catch (error) {
+      throw realApi.handleApiError(error);
     }
-
-    return {
-      message: `Role with ID ${id} deleted successfully`,
-      success: true
-    };
   },
 
-  async editRole(updatedRole: Role): Promise<MessageResponse> {
-    const index = mockRolesData.findIndex(role => role.id === updatedRole.id);
-    if (index !== -1) {
-      mockRolesData[index] = {
-        ...mockRolesData[index],
-        ...updatedRole,
-      };
-
-      return {
-        message: `Role with ID ${updatedRole.id} updated (mock)`,
-        success: true,
-      };
+  async createRole(payload: CreateRoleRequest): Promise<any> {
+    try {
+      const res = await api.post('/Role/create', payload);
+      return res.data;
+    } catch (error) {
+      throw realApi.handleApiError(error);
     }
+  },
 
-    return {
-      message: `Role with ID ${updatedRole.id} not found`,
-      success: false,
-    };
+  async updateRole(roleId: number, payload: CreateRoleRequest): Promise<any> {
+    try {
+      const res = await api.put(`/Role/update/${roleId}`, payload);
+      return res.data;
+    } catch (error) {
+      throw realApi.handleApiError(error);
+    }
+  },
+
+  async deleteRole(roleId: number): Promise<any> {
+    try {
+      const res = await api.delete(`/Role/delete/${roleId}`);
+      return res.data;
+    } catch (error) {
+      throw realApi.handleApiError(error);
+    }
+  },
+
+  async getRoleDetails(roleId: number): Promise<any> {
+    try {
+      const res = await api.get(`/Role/details/${roleId}`);
+      return res.data;
+    } catch (error) {
+      throw realApi.handleApiError(error);
+    }
+  },
+
+  async getPrivileges(): Promise<Privilege[]> {
+    try {
+      const res = await api.get('/Role/privileges/all');
+      const raw = Array.isArray(res.data) ? res.data : [];
+      return raw.map((p: any) => ({
+        id: p.id ?? p.privilegeId ?? p.Id ?? 0,
+        name: p.name ?? p.privilegeName ?? '',
+        description: p.description ?? p.remark ?? '',
+      }));
+    } catch (error) {
+      throw realApi.handleApiError(error);
+    }
   },
 
   handleApiError(error: unknown): ErrorResponse {
@@ -121,5 +166,5 @@ const realApi = {
   }
 };
 
-const authApi = realApi;
-export default authApi;
+const roleApi = realApi;
+export default roleApi;

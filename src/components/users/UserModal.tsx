@@ -91,12 +91,15 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
 
   useEffect(() => {
     if (initial && roles.length > 0) {
+      // Find the role ID that matches the initial role (could be name or ID)
+      const initialRoleId = roles.find(r => r.name === initial.role || String(r.id) === String(initial.role))?.id.toString() || "";
+      
       reset({
         firstName: initial.firstName || "",
         lastName: initial.lastName || "",
         email: initial.email || "",
         phone: initial.phone || "",
-        role: initial.role || (roles.length > 0 ? roles[0].name : ""),
+        role: initialRoleId || (roles.length > 0 ? roles[0].id.toString() : ""),
         status: initial.status || "Active",
         address: initial.address || "",
       });
@@ -106,7 +109,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
         lastName: "",
         email: "",
         phone: "",
-        role: roles.length > 0 ? roles[0].name : "",
+        role: roles.length > 0 ? roles[0].id.toString() : "",
         status: "Active",
         address: "",
       });
@@ -116,8 +119,32 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
   if (!open) return null;
 
   const onSubmit = async (data: FormValues) => {
-    await onSave(data);
-    onClose();
+    try {
+      // Validate role selection
+      if (!data.role || data.role.trim() === "") {
+        alert("Please select a valid role before proceeding.");
+        return;
+      }
+      
+      // Ensure the selected role exists in available roles
+      const selectedRole = roles.find(r => String(r.id) === data.role);
+      if (!selectedRole) {
+        alert("The selected role is not valid. Please choose from available roles.");
+        return;
+      }
+      
+      // Send the role ID as string to backend
+      const payload = {
+        ...data,
+        role: String(selectedRole.id) // Use the role ID from the role object
+      };
+      
+      await onSave(payload);
+      onClose();
+    } catch (error) {
+      console.error("Error in form submission:", error);
+      throw error;
+    }
   };
 
   return (
@@ -213,18 +240,18 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                     {error}
                   </div>
                 ) : (
-                  <select
-                    {...register("role", { required: true })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                    disabled={roles.length === 0}
-                  >
-                    <option value="">Select role</option>
-                    {roles.map((role) => (
-                      <option key={role.id} value={role.name}>
-                        {role.name}
-                      </option>
-                    ))}
-                  </select>
+              <select
+                {...register("role", { required: true })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                disabled={roles.length === 0}
+              >
+                <option value="">Select role</option>
+                {roles.map((role) => (
+                  <option key={role.id} value={role.id}>
+                    {role.name}
+                  </option>
+                ))}
+              </select>
                 )}
               </div>
               <div>
