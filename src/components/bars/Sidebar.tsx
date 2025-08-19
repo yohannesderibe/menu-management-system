@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import React from "react";
 import { NavLink } from "react-router-dom";
 import CloseIcon from "@mui/icons-material/Close";
 import DashboardIcon from "@mui/icons-material/Dashboard";
@@ -9,24 +9,40 @@ import AssessmentIcon from "@mui/icons-material/Assessment";
 import PeopleIcon from "@mui/icons-material/People";
 import SecurityIcon from "@mui/icons-material/Security";
 import LockIcon from "@mui/icons-material/Lock";
+import {useAuth} from "../../context/AuthContext";
 
 export const menuItems = [
-  { label: "Dashboard", icon: <DashboardIcon fontSize="small" />, to: "/admin-dash" },
-  { label: "Merchants", icon: <StoreIcon fontSize="small" />, to: "/admin-merchant" },
-  { label: "Meta Data", icon: <DataObjectIcon fontSize="small" />, to: "/metadata" },
-  { label: "Configurations", icon: <SettingsIcon fontSize="small" />, to: "/configurations" },
-  { label: "Report", icon: <AssessmentIcon fontSize="small" />, to: "/report" },
-  { label: "Users", icon: <PeopleIcon fontSize="small" />, to: "/users" },
-  { label: "Roles", icon: <SecurityIcon fontSize="small" />, to: "/roles" },
-  { label: "Permissions", icon: <LockIcon fontSize="small" />, to: "/permissions" },
+  { label: "Dashboard", icon: <DashboardIcon fontSize="small" />, to: "/admin-dash",privilege: "view_metrics" },
+  { label: "Merchants", icon: <StoreIcon fontSize="small" />, to: "/admin-merchant",privilege: "view_merchants" },
+  { label: "Meta Data", icon: <DataObjectIcon fontSize="small" />, to: "/metadata" , privilege: "View Meta Data"},
+  { label: "Configurations", icon: <SettingsIcon fontSize="small" />, to: "/configurations" , privilege: "View Configuration"},
+  { label: "Report", icon: <AssessmentIcon fontSize="small" />, to: "/report" , privilege: "View Report"},
+  { label: "Users", icon: <PeopleIcon fontSize="small" />, to: "/users", privilege: "view_users" },
+  { label: "Roles", icon: <SecurityIcon fontSize="small" />, to: "/roles",  privilege: "view_users"  },
+  { label: "Permissions", icon: <LockIcon fontSize="small" />, to: "/permissions",privilege: "View Permissions" },
 ];
+
+// interface SidebarProps {
+//   open: boolean;
+//   onClose: () => void;
+// }
 
 interface SidebarProps {
   open: boolean;
   onClose: () => void;
 }
 
-const Sidebar: FC<SidebarProps> = ({ open, onClose }) => {
+const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
+  const { hasPrivilege, user } = useAuth();
+
+  // Check if user is superadmin
+  const isSuperAdmin = user?.role === "SuperAdmin" || user?.role === "superadmin";
+
+  // Filter menu items based on privileges, but show all for superadmin
+  const filteredMenu = isSuperAdmin 
+    ? menuItems 
+    : menuItems.filter((item) => hasPrivilege(item.privilege));
+
   return (
     <>
       {/* Desktop Sidebar */}
@@ -35,7 +51,7 @@ const Sidebar: FC<SidebarProps> = ({ open, onClose }) => {
           <img src="/src/assets/greenlogo.svg" alt="Logo" className="h-8" />
         </div>
         <nav className="p-4 space-y-1">
-          {menuItems.map((item) => (
+          {filteredMenu.map((item) => (
             <NavLink
               key={item.label}
               to={item.to}
@@ -67,7 +83,7 @@ const Sidebar: FC<SidebarProps> = ({ open, onClose }) => {
               </button>
             </div>
             <nav className="p-4 space-y-1">
-              {menuItems.map((item) => (
+              {filteredMenu.map((item) => (
                 <NavLink
                   key={item.label}
                   to={item.to}

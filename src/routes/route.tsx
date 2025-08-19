@@ -212,11 +212,11 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Sidebar from '../components/bars/Sidebar';
 import TopBar from '../components/bars/TopBar';
 import ProtectedRoute from './ProtectedRoute';
-import {DashboardLayoutProps} from '../types/route';
+import { MenuProvider } from '../context/public_menu/MenuContext';
 
 // Type definitions for cleaner code
- Role = 'SuperAdmin'|'admin' | 'merchant';
-//  LazyComponent = React.LazyExoticComponent<React.ComponentType<any>>;
+type Role = 'SuperAdmin' | 'merchant';
+type LazyComponent = React.LazyExoticComponent<React.ComponentType<any>>;
 
 // Lazy-loaded Auth Pages
 const SignIn = lazy(() => import('../pages/auth/SignIn'));
@@ -251,13 +251,21 @@ const RoleDash = lazy(()=> import('../pages/admin/roles/index'))
 
 
 
+// lazy-loaded public menu page 
+const LoadingScreen = lazy(() => import('../pages/public_menu/LoadingScreen'));
+const Dashboard = lazy(() => import('../pages/public_menu/Home'));
+const FoodDetailPage = lazy(() => import('../pages/public_menu/FoodDetailPage'));
+const Categories = lazy(() => import('../pages/public_menu/Categories'));
+const MainDishes = lazy(() => import('../pages/public_menu/MainDishes'));
+const Specials = lazy(() => import('../pages/public_menu/Specials'));
+const MenuLoader = lazy(() => import('../pages/public_menu/MenuLoader'));
 
-// interface DashboardLayoutProps {
-//   children: React.ReactNode;
-//   role: Role;
-// }
+interface DashboardLayoutProps {
+  children: React.ReactNode;
+  role: Role;
+}
 
-const DashboardLayout = ({ children, role }) => {
+const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, role }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
@@ -282,12 +290,12 @@ const DashboardLayout = ({ children, role }) => {
   );
 };
 
-// interface ProtectedRouteWrapperProps {
-//   role: Role;
-//   component: LazyComponent;
-// }
+interface ProtectedRouteWrapperProps {
+  role: Role;
+  component: LazyComponent;
+}
 
-const ProtectedRouteWrapper = ({ 
+const ProtectedRouteWrapper: React.FC<ProtectedRouteWrapperProps> = ({ 
   role, 
   component: Component 
 }) => (
@@ -298,7 +306,7 @@ const ProtectedRouteWrapper = ({
   </ProtectedRoute>
 );
 
-const AppRoutes = () => {
+const AppRoutes: React.FC = () => {
 
   return (
     <Suspense fallback={<div className="flex justify-center items-center h-screen">Loading...</div>}>
@@ -369,6 +377,41 @@ const AppRoutes = () => {
         />
 
 
+
+
+        {/* Public Menu Routes */}
+        <Route path="/loading" element={<LoadingScreen />} />
+        <Route path="/menu_dashboard" element={
+          <MenuProvider>
+            <Dashboard />
+          </MenuProvider>
+        } />
+        <Route path="/detail/:id" element={
+          <MenuProvider>
+            <FoodDetailPage />
+          </MenuProvider>
+        } />
+        <Route path="/categories" element={
+          <MenuProvider>
+            <Categories />
+          </MenuProvider>
+        } />
+        <Route path="/categories/:name" element={
+          <MenuProvider>
+            <MainDishes />
+          </MenuProvider>
+        } />
+        <Route path="/specials" element={
+          <MenuProvider>
+            <Specials />
+          </MenuProvider>
+        } />
+        <Route path="/menu/:slug" element={
+          <MenuProvider>
+            <MenuLoader />
+          </MenuProvider>
+        } />
+    
 
         {/* Fallback Route */}
         <Route path="*" element={<Navigate to="/" replace />} />

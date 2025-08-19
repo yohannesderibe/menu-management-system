@@ -1,0 +1,23 @@
+/* fonts.css */
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+/* src/styles/fonts.css */
+.k2d-font {
+  font-family: 'K2D', sans-serif;
+  font-weight: 400;
+  color: white;
+}
+
+
+/* src/styles/buttons.css */
+.btn-custom {
+  color: rgba(60, 163, 43, 1);
+  font-family: 'K2D', sans-serif;
+  font-weight: 400;
+  background: white;
+  opacity: 0.6;
+  border: none;
+  cursor: pointer;
+}
