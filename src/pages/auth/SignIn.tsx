@@ -44,13 +44,15 @@ if (login) {
 
 const roleRaw = response.user.role;
 const role = (roleRaw || '').toLowerCase();
-if (role === 'superadmin') {
-  navigate('/admin-dash');
-} else if (role === 'merchant') {
+if (role === 'merchant') {
   navigate('/merchant-dash');
+} else if (role === "superadmin") {
+   navigate('/admin-dash');
 } else if (role === 'admin') {
   setError('Admin role is not supported yet');
-} else {
+} else if( role === response.user.role) {
+   navigate('/admin-dash');
+}else {
   setError('Unknown user role');
 }
 

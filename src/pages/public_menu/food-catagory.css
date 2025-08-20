@@ -1,0 +1,127 @@
+/* Shared Fonts & Colors */
+.font-k2d {
+  font-family: "K2D", sans-serif;
+}
+.font-playfair {
+  font-family: "Playfair Display", serif;
+}
+.text-custom-green {
+  color: rgba(5, 46, 22, 1);
+}
+.text-accent-green {
+  color: rgba(60, 163, 43, 1);
+}
+
+/* Categories Page */
+.categories-header {
+  display: flex;
+  align-items: center;
+  space-between: 0.5rem;
+}
+
+.categories-title {
+  font-family: "K2D", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 135%;
+  color: rgba(5, 46, 22, 1);
+}
+
+/* Back Button */
+.back-button {
+  width: 16px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+.back-icon {
+  color: rgba(5, 46, 22, 1);
+  font-size: inherit;
+}
+
+/* Food Detail */
+.food-title,
+.food-price {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 135%;
+  letter-spacing: 0;
+  color: rgba(60, 163, 43, 1);
+}
+
+.food-description {
+  font-family: "K2D", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(5, 46, 22, 1);
+  opacity: 0.6;
+}
+
+.back-container {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 9999px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.back-text {
+  font-family: "K2D", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 6px;
+  color: rgba(5, 46, 22, 1);
+}
+
+.welcome-container {
+  @apply w-full max-w-md sm:max-w-lg md:max-w-xl h-[90px] sm:h-[111px] rounded-lg overflow-hidden flex items-center px-2 sm:px-3 mx-auto;
+  background-image: url('../../assets/welcom.png'); /* path to your image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+.divider-custom {
+  border-color: rgba(19, 119, 44, 1);
+}
+
+.footer-custom {
+  font-family: 'K2D', sans-serif;
+  color: rgba(10, 37, 51, 1);
+}
+
+.title-container {
+  width: 89px;
+  height: 22px;
+}
+
+.title-text {
+  font-family: 'K2D', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 135%;
+  letter-spacing: 0%;
+  color: rgba(5, 46, 22, 1);
+  text-transform: capitalize;
+}
+
+.back-button {
+  width: 16px;
+  height: 12px;
+  transform: rotate(0deg);
+  opacity: 1;
+  border-width: 1.5px;
+  border-style: solid;
+  border-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
