@@ -22,7 +22,9 @@ export interface Merchant {
   status?: "Active" | "Inactive";
   contactPerson?: string; // Alias for fullName
   contactInfo?: string;   // Alias for mobilePhone
-  name?: string;         // Alias for businessName
+  name: string;         // Alias for businessName
+  phoneNumber?: string;  // Alias for mobilePhone for table display
+  addedOn?: string;      // Alias for createdAt for table display
 }
 
 export interface MerchantsData {

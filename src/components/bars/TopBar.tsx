@@ -8,7 +8,7 @@ import greenLogo from "../../assets/greenlogo.svg";
 
 interface TopBarProps {
   onMenuClick: () => void;
-  style?: React.CSSProperties;
+   style?: React.CSSProperties;
 }
 
 const TopBar: FC<TopBarProps> = ({ onMenuClick }) => {
@@ -19,6 +19,7 @@ const TopBar: FC<TopBarProps> = ({ onMenuClick }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // Routes where green logo should be shown instead of title
   const merchantRoutes = [
     "/merchant-dash",
     "/merchant-qr",
@@ -33,13 +34,14 @@ const TopBar: FC<TopBarProps> = ({ onMenuClick }) => {
         setIsDropdownOpen(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleLogout = () => {
     logout();
-    navigate("/login");
+    navigate("/signin");
   };
 
   const currentLabel =
@@ -47,45 +49,41 @@ const TopBar: FC<TopBarProps> = ({ onMenuClick }) => {
 
   return (
     <header
-      className={`h-17 bg-white px-4 sm:px-6 md:pr-16 flex items-center justify-between shadow-sm z-20 
-        mt-2 rounded-[15px]
-        ${isMerchantStyle ? "mx-2 sm:mx-4" : "w-full md:ml-72"}
-      `}
+      className={`h-17 bg-white px-4 md:pr-16 flex items-center justify-between shadow-sm z-20 
+        mt-2 mx-4 rounded-[15px] ${isMerchantStyle ? "" : "sm:ml-72"}`}
     >
-      <div className="flex items-center gap-3 sm:gap-4">
+      <div className="flex items-center gap-4">
         {isMerchantStyle ? (
-          <img src={greenLogo} alt="Green Logo" className="h-8 sm:h-9 w-auto sm:ml-2" />
+          <img src={greenLogo} alt="Green Logo" className="h-9 w-auto m-8" />
         ) : (
           <>
-            <button
-              onClick={onMenuClick}
-              className="block md:hidden"
-              aria-label="menu icon"
-            >
+            <button 
+            aria-label="click"
+            onClick={onMenuClick} className="md:hidden">
               <MenuIcon fontSize="medium" className="text-gray-600" />
             </button>
-            <h1 className="text-base sm:text-lg md:text-xl font-semibold text-green-600">
+            <h1 className="text-lg md:text-xl font-semibold text-green-600 sm:block">
               {currentLabel}
             </h1>
           </>
         )}
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3 relative" ref={dropdownRef}>
+      <div className="flex items-center gap-3 relative" ref={dropdownRef}>
         <img
           src="https://i.pravatar.cc/40"
           className="w-9 h-9 rounded-full object-cover"
           alt="User Avatar"
         />
 
-        <span className="text-gray-800 text-xs sm:text-sm font-medium hidden sm:inline">
+        <span className="text-gray-800 text-sm font-medium hidden sm:inline">
           {user?.name ?? "User unknown"}
         </span>
 
         <button
+          aria-label="click"
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
           className="text-gray-500 hover:text-gray-700 focus:outline-none"
-          aria-label="dropdown"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -102,7 +100,7 @@ const TopBar: FC<TopBarProps> = ({ onMenuClick }) => {
         </button>
 
         {isDropdownOpen && (
-          <div className="absolute right-0 top-full mt-2 w-40 sm:w-48 bg-white rounded-md shadow-lg py-1 z-30 border border-gray-200">
+          <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-30 border border-gray-200">
             <button
               onClick={handleLogout}
               className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 focus:outline-none"

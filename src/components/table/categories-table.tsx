@@ -12,6 +12,8 @@ import {
   editCategory as editCategoryAPI,
   type Category,
 } from "../../api/admin/categoryApi";
+import Pagination from "../users/Pagination";
+
 
 const columns = [
   { label: "#", key: "id" },
@@ -43,6 +45,10 @@ const CategoryTable: React.FC<CategoryTableProps> = ({
   const [editCategoryData, setEditCategoryData] = useState<Category | null>(
     null
   );
+
+  const [page, setPage] = useState(1);
+const [pageSize, setPageSize] = useState(5);
+
 
   const fetchCategories = async () => {
     try {
@@ -99,6 +105,11 @@ const CategoryTable: React.FC<CategoryTableProps> = ({
     }
   };
 
+  const startIndex = (page - 1) * pageSize;
+const endIndex = startIndex + pageSize;
+
+const paginatedCategories = filteredCategories.slice(startIndex, endIndex);
+console.log("📦 Paginated Categories:", paginatedCategories);
   const handleEdit = (index: number) => {
     setEditCategoryData(filteredCategories[index]);
     setEditIndex(index);
@@ -126,6 +137,7 @@ const CategoryTable: React.FC<CategoryTableProps> = ({
       <ReusableTable
         columns={columns}
         data={filteredCategories}
+        stickyLastColumn={true}
         renderRow={(row, index) => {
               console.log("📦 Row data:", row); // <-- ADD THIS LINE
 
@@ -170,7 +182,7 @@ const CategoryTable: React.FC<CategoryTableProps> = ({
                   size="small"
                 />
               </td>
-              <td>
+              <td className="sticky-action-cell">
                 <IconButton onClick={(e) => handleMenuOpen(e, index)}>
                   <MoreVertIcon />
                 </IconButton>
@@ -204,6 +216,17 @@ const CategoryTable: React.FC<CategoryTableProps> = ({
           );
         }}
       />
+      <Pagination
+  page={page}
+  pageSize={pageSize}
+  total={filteredCategories.length}
+  onPageChange={setPage}
+  onPageSizeChange={(size) => {
+    setPageSize(size);
+    setPage(1); // reset to first page when size changes
+  }}
+/>
+
 
       <DeleteModal
         open={deleteIndex !== null}

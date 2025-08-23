@@ -3,7 +3,7 @@ import CategoriesTable from '../../components/table/categories-table';
 import { useNavigate } from 'react-router-dom';
 import CategoryForm from '../../components/AddNewCatagory/CategoryForm'
 import Top from '../../components/bars/merchant/Navbar'
-import { addCategory, type Category } from '../../api/admin/categoryApi';
+import { addCategory, type Category} from '../../api/admin/categoryApi';
 // import { getCategories, addCategory, type Category } from '../../api/admin/categoryApi';
 
 
@@ -24,11 +24,11 @@ const CategoryPage = () => {
   };
 
   // Handle data changes from the table component
-  const handleDataChange = (newCategories: Category[]) => {
+  const handleDataChange = (newCategories:any) => {
     setCategories(newCategories);
   };
 
-  const handleAdd = async (newCategoryData: FormData) => {
+  const handleAdd = async (newCategoryData:any) => {
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -52,7 +52,7 @@ const CategoryPage = () => {
       // Show success message
       alert("✅ Category added successfully!");
 
-    } catch (error: any) {
+    } catch (error:any) {
       if (error.response?.status === 401) {
         console.error("🔒 Unauthorized. Redirecting to login...");
         navigate("/login");
@@ -63,13 +63,13 @@ const CategoryPage = () => {
     }
   };
 
-  const handlePrev = () => {
-    navigate('/');
-  };
+  // const handlePrev = () => {
+  //   navigate('/');
+  // };
 
-  const handleNext = () => {
-    navigate('/menu-manager');
-  };
+  // const handleNext = () => {
+  //   navigate('/menu-manager');
+  // };
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-6 space-y-6">
@@ -101,7 +101,7 @@ const CategoryPage = () => {
       />
 
       {/* Step Buttons */}
-      <div className="flex justify-between mt-6">
+      {/* <div className="flex justify-between mt-6">
         <button
           className="px-4 py-2 rounded-md bg-gray-300 hover:bg-gray-400 text-gray-800"
           onClick={handlePrev}
@@ -114,7 +114,7 @@ const CategoryPage = () => {
         >
           Next →
         </button>
-      </div>
+      </div> */}
 
       {/* Modal */}
       {open && (

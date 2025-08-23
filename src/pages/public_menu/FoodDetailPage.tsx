@@ -34,7 +34,7 @@ const FoodDetail = () => {
 
         <div
           className="absolute top-2 left-2 flex items-center bg-white bg-opacity-70 rounded-full px-2 py-1 shadow cursor-pointer"
-          onClick={() => navigate(-1)}
+          onClick={() => navigate(`/menu_dashboard`)}
         >
           <ArrowBackIcon
             sx={{

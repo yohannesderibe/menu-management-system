@@ -7,6 +7,8 @@ interface MerchantDetailModalProps {
   merchantId: string | null;
 }
 
+const BASE_URL = "https://localhost:7248/";
+
 const MerchantDetailModal: React.FC<MerchantDetailModalProps> = ({ 
   open, 
   onClose, 
@@ -42,17 +44,22 @@ const MerchantDetailModal: React.FC<MerchantDetailModalProps> = ({
 
   if (!open) return null;
 
-  // Helper function to safely get values with fallbacks
+  // ✅ Helper: safe value getter + BASE_URL prepend for images
   const getValue = (obj: any, ...keys: string[]) => {
     if (!obj) return "N/A";
-    
+
     for (const key of keys) {
       const value = key.split('.').reduce((current, k) => current?.[k], obj);
+
       if (value !== undefined && value !== null && value !== '') {
+        // If the key is an image field, prepend BASE_URL
+        if (['logo', 'imageUrl', 'logoFile'].includes(key)) {
+          return `${BASE_URL}${value}`;
+        }
         return value;
       }
     }
-    
+
     return "N/A";
   };
 
@@ -122,7 +129,7 @@ const MerchantDetailModal: React.FC<MerchantDetailModalProps> = ({
               <div className="md:col-span-2">
                 <strong>Logo:</strong>
                 <img 
-                  src={getValue(merchant, 'logo', 'imageUrl', 'logoFile')} 
+                  src={getValue(merchant, 'logo', 'imageUrl', 'logoFile')}
                   alt="Merchant Logo" 
                   className="w-32 h-32 object-cover mt-2 rounded border"
                   onError={(e) => {

@@ -18,14 +18,9 @@ export const menuItems = [
   { label: "Configurations", icon: <SettingsIcon fontSize="small" />, to: "/configurations" , privilege: "View Configuration"},
   { label: "Report", icon: <AssessmentIcon fontSize="small" />, to: "/report" , privilege: "View Report"},
   { label: "Users", icon: <PeopleIcon fontSize="small" />, to: "/users", privilege: "view_users" },
-  { label: "Roles", icon: <SecurityIcon fontSize="small" />, to: "/roles",  privilege: "view_users"  },
+  { label: "Roles", icon: <SecurityIcon fontSize="small" />, to: "/roles",  privilege: "roles"  },
   { label: "Permissions", icon: <LockIcon fontSize="small" />, to: "/permissions",privilege: "View Permissions" },
 ];
-
-// interface SidebarProps {
-//   open: boolean;
-//   onClose: () => void;
-// }
 
 interface SidebarProps {
   open: boolean;
@@ -46,7 +41,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:block w-64 h-full bg-white shadow-sm fixed top-0 left-0 rounded-tr-[15px] rounded-br-[15px]">
+      <aside className="hidden md:block fixed w-64 h-full bg-white shadow-sm top-0 left-0 z-30 rounded-tr-[15px] rounded-br-[15px]">
         <div className="h-16 px-6 flex justify-center items-center">
           <img src="/src/assets/greenlogo.svg" alt="Logo" className="h-8" />
         </div>

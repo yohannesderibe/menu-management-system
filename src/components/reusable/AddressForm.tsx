@@ -254,6 +254,11 @@ const AddressForm = () => {
         >
           ← Previous
         </button>
+
+        
+    <div className="flex-1 mx-4 h-2 bg-gray-200 rounded-full overflow-hidden">
+      <div className="w-full h-full bg-green-500 transition-all"></div>
+    </div>
         <button
           type="submit"
           className="px-4 py-2 rounded-md bg-green-600 text-white hover:bg-green-700"

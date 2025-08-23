@@ -177,7 +177,7 @@ const BusinessForm = () => {
     </button>
 
     <div className="flex-1 mx-4 h-2 bg-gray-200 rounded-full overflow-hidden">
-      <div className="w-1/2 h-full bg-red-500 transition-all"></div>
+      <div className="w-1/2 h-full bg-green-500 transition-all"></div>
     </div>
 
     <button

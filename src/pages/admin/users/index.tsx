@@ -146,28 +146,38 @@ const Users: React.FC = () => {
 
   return (
     <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-4">
-      
-          <SearchBar query={query} onChange={setQuery} />
-        </div>
+      {/* <div className="flex items-center justify-between mb-6"> */}
+   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-2 sm:gap-3">
+  {/* Search bar */}
+  <div className="w-full sm:w-auto">
+    <SearchBar query={query} onChange={setQuery} />
+  </div>
 
-        <div className="flex items-center gap-3">
-          <button onClick={handleOpenAdd} className="px-4 py-2 bg-green-600 text-white rounded">
-            + Add New User
-          </button>
-        </div>
-      </div>
+  {/* Add button */}
+  <div className="flex justify-center sm:justify-end w-full sm:w-auto">
+    <button
+      onClick={handleOpenAdd}
+      className="px-3 py-1.5 sm:px-4 sm:py-2 bg-green-600 text-white rounded-md text-xs sm:text-sm font-medium shadow hover:bg-green-700 transition-colors"
+    >
+      + Add New User
+    </button>
+  </div>
+</div>
+
+
+      {/* </div> */}
 
       <div>
-        <ReusableTable columns={columns} data={pageData} renderRow={(row, idx) => {
+        <ReusableTable columns={columns} data={pageData} stickyLastColumn={true} renderRow={(row) => {
+ 
+          
           // row is a User because pageData contains users
           const user = row as User;
           return (
             <UserRow
               key={user.id}
               user={user}
-              index={idx}
+              // index={idx}
               onEdit={handleEdit}
               onToggleStatus={handleToggleStatus}
               onDelete={handleDelete}

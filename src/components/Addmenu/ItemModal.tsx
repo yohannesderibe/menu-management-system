@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import  { useState, useEffect, type ChangeEvent } from "react";
 import menuApi from "../../api/admin/menuApi";
 
 interface MenuItemModalProps {
@@ -11,7 +11,7 @@ interface Category {
   name: string;
 }
 
-const ItemModal: React.FC<MenuItemModalProps> = ({ onClose, onSubmit }) => {
+const ItemModal = ({ onClose, onSubmit }: MenuItemModalProps) => {
   const [itemName, setItemName] = useState("");
   const [categoryId, setCategoryId] = useState(""); // store selected category ID here
   const [ingredients, setIngredients] = useState("");
@@ -37,7 +37,7 @@ const [isSuccess, setIsSuccess] = useState(false);
     fetchCategories();
   }, []);
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) setImage(file);
   };
@@ -89,7 +89,7 @@ const [isSuccess, setIsSuccess] = useState(false);
           <h2 className="text-lg font-semibold mb-4">Add New Item</h2>
 
           {/* Upload Box */}
-          <div className="border-2 border-dashed border-gray-300 rounded-lg h-40 mb-6 flex flex-col items-center justify-center text-gray-500 text-sm">
+          <div className="border-2 border-dashed border-gray-300 rounded-lg h-40 mb-6 flex flex-col items-center justify-center text-gray-500 text-sm relative">
             <input
               type="file"
               accept="image/*"
@@ -97,7 +97,22 @@ const [isSuccess, setIsSuccess] = useState(false);
               className="hidden"
               id="upload"
             />
-            <label htmlFor="upload" className="cursor-pointer text-center">
+               {image ? (
+              <div className="relative w-full h-full flex items-center justify-center">
+                <img
+                  src={URL.createObjectURL(image)}
+                  alt="Preview"
+        className="max-h-36 max-w-full object-contain rounded"
+                />
+                  <button
+        onClick={() => setImage(null)}
+        className="absolute top-2 right-2 bg-white border border-gray-300 rounded-full px-2 text-xs text-red-500 hover:bg-gray-100"
+      >
+        ✕
+      </button>
+              </div>
+            ) : (
+            <label htmlFor="upload" className="cursor-pointer text-center w-full h-full flex flex-col items-center justify-center">
               <div className="flex flex-col items-center">
                 <span className="text-4xl">🖼</span>
                 <p className="mt-2">
@@ -106,6 +121,7 @@ const [isSuccess, setIsSuccess] = useState(false);
                 <p className="text-xs">Maximum size: 5MB</p>
               </div>
             </label>
+            )}
           </div>
           {/* Item Name */}
           <div className="mb-4">
@@ -134,7 +150,7 @@ const [isSuccess, setIsSuccess] = useState(false);
                 aria-label="categoryId"
               >
                 <option value="">Select item category</option>
-                {categories.map((cat) => (
+                {categories.map((cat: Category) => (
                   <option key={cat.id} value={cat.id}>
                     {cat.name}
                   </option>

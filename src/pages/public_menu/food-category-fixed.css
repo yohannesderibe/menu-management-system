@@ -1,0 +1,150 @@
+/* Shared Fonts & Colors */
+.font-k2d {
+  font-family: "K2D", sans-serif;
+}
+.font-playfair {
+  font-family: "Playfair Display", serif;
+}
+.text-custom-green {
+  color: rgba(5, 46, 22, 1);
+}
+.text-accent-green {
+  color: rgba(60, 163, 43, 1);
+}
+
+/* Categories Page */
+.categories-header {
+  display: flex;
+  align-items: center;
+  space-between: 0.5rem;
+}
+
+.categories-title {
+  font-family: "K2D", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 135%;
+  color: rgba(5, 46, 22, 1);
+}
+
+/* Back Button */
+.back-button {
+  width: 16px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+.back-icon {
+  color: rgba(5, 46, 22, 1);
+  font-size: inherit;
+}
+
+/* Food Detail */
+.food-title,
+.food-price {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 135%;
+  letter-spacing: 0;
+  color: rgba(60, 163, 43, 1);
+}
+
+.food-description {
+  font-family: "K2D", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(5, 46, 22, 1);
+  opacity: 0.6;
+}
+
+.back-container {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 9999px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.back-text {
+  font-family: "K2D", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 6px;
+  color: rgba(5, 46, 22, 1);
+}
+
+.welcome-container {
+  width: 100%;
+  max-width: 448px;
+  height: 90px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  margin-left: auto;
+  margin-right: auto;
+  background-image: url('../../assets/welcom.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 640px) {
+  .welcome-container {
+    max-width: 512px;
+    height: 111px;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .welcome-container {
+    max-width: 576px;
+  }
+}
+
+.divider-custom {
+  border-color: rgba(19, 119, 44, 1);
+}
+
+.footer-custom {
+  font-family: 'K2D', sans-serif;
+  color: rgba(10, 37, 51, 1);
+}
+
+.title-container {
+  width: 89px;
+  height: 22px;
+}
+
+.title-text {
+  font-family: 'K2D', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 135%;
+  letter-spacing: 0%;
+  color: rgba(5, 46, 22, 1);
+  text-transform: capitalize;
+}
+
+.back-button {
+  width: 16px;
+  height: 12px;
+  transform: rotate(0deg);
+  opacity: 1;
+  border-width: 1.5px;
+  border-style: solid;
+  border-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
