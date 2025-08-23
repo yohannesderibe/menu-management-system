@@ -10,12 +10,12 @@ import {
 
 interface Merchant {
   id: string;
-  name: string;
-  contactPerson: string;
-  phoneNumber: string;
-  email: string; // Email field is required
-  imageUrl: string; // Existing logo path/filename from server
-  status: "Active" | "Inactive";
+  name?: string;
+  contactPerson?: string;
+  phoneNumber?: string;
+  email?: string; 
+  imageUrl?: string; // Existing logo path/filename from server
+  status?: "Active" | "Inactive";
 }
 
 interface EditMerchantModalProps {
@@ -24,6 +24,8 @@ interface EditMerchantModalProps {
   onSave: (updatedMerchant: FormData) => void;
   merchant: Merchant | null;
 }
+
+const BASE_URL = "https://localhost:7248/"; // ✅ same as MerchantTable
 
 const EditMerchantModal: React.FC<EditMerchantModalProps> = ({
   open,
@@ -36,11 +38,8 @@ const EditMerchantModal: React.FC<EditMerchantModalProps> = ({
 
   useEffect(() => {
     if (merchant) {
-      setEdited({
-        ...merchant,
-        email: merchant.email // Use existing email or provide default
-      });
-      setLogoFile(null); // Reset when new merchant loaded
+      setEdited({ ...merchant, email: merchant.email });
+      setLogoFile(null); // Reset when merchant changes
     }
   }, [merchant]);
 
@@ -57,37 +56,40 @@ const EditMerchantModal: React.FC<EditMerchantModalProps> = ({
     }
   };
 
-// EditMerchantModal.tsx
-const handleSave = () => {
-  if (!edited || !edited.id) {
-    console.error("Merchant ID is missing");
-    return;
-  }
+  const handleSave = () => {
+    if (!edited || !edited.id) {
+      console.error("Merchant ID is missing");
+      return;
+    }
 
-  const formData = new FormData();
-  
-  // Ensure ID is added first
-  formData.append("Id", edited.id);
-  formData.append("BusinessName", edited.name);
-  formData.append("FullName", edited.contactPerson);
-  formData.append("MobilePhone", edited.phoneNumber);
-  formData.append("Email", edited.email || "merchant@example.com");
-  // formData.append("Status", edited.status === "Active" ? "true" : "false");
+    const formData = new FormData();
 
-  if (logoFile) {
-    formData.append("LogoFile", logoFile);
-  } else if (edited.imageUrl) {
-    formData.append("Logo", edited.imageUrl);
-  }
+    formData.append("Id", edited.id);
+    formData.append("BusinessName", edited.name || "");
+    formData.append("FullName", edited.contactPerson ?? "");
+    formData.append("MobilePhone", edited.phoneNumber?? "");
+    formData.append("Email", edited.email || "merchant@example.com");
 
-  console.log("FormData contents:");
-  for (let [key, value] of formData.entries()) {
-    console.log(key, value);
-  }
+    if (logoFile) {
+      formData.append("LogoFile", logoFile);
+    } else if (edited.imageUrl) {
+      formData.append("Logo", edited.imageUrl);
+    }
 
-  onSave(formData);
-};
+    console.log("FormData contents:");
+    for (let [key, value] of formData.entries()) {
+      console.log(key, value);
+    }
 
+    onSave(formData);
+  };
+
+  // ✅ determine which logo to show
+  const logoPreview = logoFile 
+    ? URL.createObjectURL(logoFile) // new uploaded preview
+    : edited?.imageUrl 
+      ? `${BASE_URL}${edited.imageUrl}` // existing server image
+      : null;
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
@@ -114,7 +116,6 @@ const handleSave = () => {
           value={edited?.phoneNumber || ""}
           onChange={(e) => handleChange("phoneNumber", e.target.value)}
         />
-
         <TextField
           label="Email"
           type="email"
@@ -126,32 +127,54 @@ const handleSave = () => {
           helperText="This email will be used for merchant communications"
         />
 
+        {/* ✅ Show current logo + replace option */}
         <div className="mt-4">
-          <label className="text-sm font-medium">Change Logo</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleLogoChange}
-            className="block mt-1"
-              aria-label="image"
-          />
+          <label className="text-sm font-medium">Merchant Logo</label>
+          {logoPreview ? (
+            <div className="flex items-center gap-4 mt-2">
+              <img
+                src={logoPreview}
+                alt="Merchant Logo"
+                className="w-24 h-24 object-cover rounded border"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src =
+                    "https://via.placeholder.com/96x96?text=No+Logo";
+                }}
+              />
+              <div>
+                <Button variant="outlined" component="label">
+                  Replace Logo
+                  <input
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={handleLogoChange}
+                  />
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-2">
+              <Button variant="outlined" component="label">
+                Upload Logo
+                <input
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={handleLogoChange}
+                />
+              </Button>
+            </div>
+          )}
         </div>
-
-        {/* <TextField
-          select
-          label="Status"
-          fullWidth
-          margin="normal"
-          value={edited?.status || ""}
-          onChange={(e) => handleChange("status", e.target.value)}
-        >
-          <MenuItem value="Active">Active</MenuItem>
-          <MenuItem value="Inactive">Inactive</MenuItem>
-        </TextField> */}
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>Cancel</Button>
-        <Button onClick={handleSave} variant="contained" className="bg-green-500">
+        <Button
+          onClick={handleSave}
+          variant="contained"
+          className="bg-green-500"
+        >
           Save
         </Button>
       </DialogActions>

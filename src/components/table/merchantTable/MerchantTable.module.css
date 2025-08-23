@@ -38,3 +38,48 @@
 .deactivate-button:hover {
   background-color: #dc2626;
 }
+
+/* Mobile responsive styles for sticky action row */
+@media (max-width: 768px) {
+  /* Sticky action cells in table body */
+  .sticky-action-cell {
+    position: sticky;
+    right: 0;
+    background-color: white;
+    z-index: 10;
+    box-shadow: -2px 0 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Sticky header cells - need different approach for table headers */
+  .MuiTableHead .sticky-header-cell {
+    position: sticky;
+    right: 0;
+    background-color: #f3f4f6; /* Match the table header background */
+    z-index: 20; /* Higher z-index to stay above body cells */
+    box-shadow: -2px 0 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Ensure table container has proper overflow for sticky positioning */
+  .MuiTableContainer-root {
+    overflow-x: auto;
+    position: relative;
+  }
+  
+  /* Make the table header sticky as well for proper header alignment */
+  .MuiTableHead {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    background-color: #f3f4f6;
+  }
+  
+  /* Add some padding to prevent content from being cut off */
+  .sticky-action-cell button {
+    padding: 8px;
+  }
+  
+  /* Ensure table cells have proper stacking context */
+  .MuiTableCell-root {
+    position: relative;
+  }
+}

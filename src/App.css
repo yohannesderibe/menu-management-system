@@ -1,0 +1,28 @@
+/* Mobile responsive styles for sticky action row in HTML tables */
+@media (max-width: 768px) {
+  .sticky-action-cell {
+    position: sticky;
+    right: 0;
+    background-color: white;
+    z-index: 10;
+    box-shadow: -2px 0 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .sticky-header-cell {
+    position: sticky;
+    right: 0;
+    background-color: #f3f4f6;
+    z-index: 20;
+    box-shadow: -2px 0 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Ensure table container has proper overflow for sticky positioning */
+  table {
+    position: relative;
+  }
+  
+  /* Add some padding to prevent content from being cut off */
+  .sticky-action-cell button {
+    padding: 8px;
+  }
+}

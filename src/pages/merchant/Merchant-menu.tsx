@@ -3,7 +3,7 @@ import ReusableTable from "../../components/table/table";
 import MenuTableRow from "../../components/Addmenu/MenuTableRow";
 import MenuSearchBar from "../../components/Addmenu/MenuSearchBar";
 import MenuFilter from "../../components/Addmenu/MenuFilter";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 import MenuItemModal from "../../components/Addmenu/ItemModal";
 import Top from "../../components/bars/merchant/Navbar";
 import menuApi from "../../api/admin/menuApi";
@@ -28,7 +28,7 @@ const ITEMS_PER_PAGE = 5;
 
 const MenuManager = () => {
   const currentStep = 3;
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -69,16 +69,7 @@ const MenuManager = () => {
     fetchMenus();
   }, []);
 
-  // ✅ Add New Menu Item
-  // const handleAddItem = async (newItem: FormData) => {
-  //   try {
-  //     await menuApi.addMenuItem(newItem);
-  //     await fetchMenus();
-  //     setOpen(false);
-  //   } catch (error) {
-  //     console.error("❌ Error while adding menu item:", error);
-  //   }
-  // };
+ 
 
   // ✅ Toggle Status
   const handleToggleStatus = async (item: MenuItem) => {
@@ -102,17 +93,7 @@ const MenuManager = () => {
     }
   };
 
-  // ✅ Delete Menu
-  // const handleDelete = async (item: MenuItem) => {
-  //   try {
-  //     await menuApi.deleteMenuPermanently(item.id);
-  //     await fetchMenus();
-  //   } catch (error) {
-  //     console.error("❌ Failed to delete menu:", error);
-  //   }
-  // };
-
-  // ✅ Filtering and Pagination
+  
   const filteredItems = menuItems.filter((item) => {
     const matchesSearch = item.name
       .toLowerCase()
@@ -134,9 +115,7 @@ const MenuManager = () => {
     if (currentPage > 1) setCurrentPage((prev) => prev - 1);
   };
 
-  const handleNextStep = () => {
-    navigate("/qrcode");
-  };
+
 const handleEdit = (item: MenuItem) => {
   setSelectedItem(item);
   setOpen(true);
@@ -181,6 +160,7 @@ const handleEdit = (item: MenuItem) => {
       <ReusableTable
         columns={columns}
         data={currentItems}
+        stickyLastColumn={true}
         renderRow={(item, index) => (
           <MenuTableRow
             key={item.id}
@@ -209,7 +189,7 @@ const handleEdit = (item: MenuItem) => {
         <button
           onClick={handlePreviousTablePage}
           disabled={currentPage === 1}
-          className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+          className="px-4 py-2 bg-green-400 rounded-full disabled:opacity-50"
         >
           Previous
         </button>
@@ -219,22 +199,13 @@ const handleEdit = (item: MenuItem) => {
         <button
           onClick={handleNextTablePage}
           disabled={currentPage === totalPages}
-          className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+          className="px-4 py-2 bg-green-400 rounded-full   disabled:opacity-50"
         >
           Next
         </button>
       </div>
 
-      {/* ✅ Footer Navigation */}
-      <div className="flex justify-end mt-6">
-        <button
-          onClick={handleNextStep}
-          className="px-6 py-2 bg-green-600 text-white font-semibold rounded hover:bg-green-700"
-        >
-          Next →
-        </button>
-      </div>
-
+    
       {/* ✅ Add Menu Modal */}
     {/* // Replace this inside your JSX where modals are rendered */}
 {open && selectedItem && (

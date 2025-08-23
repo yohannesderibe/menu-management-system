@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import ReusableTable from "../../../components/table/table";
-import roleApi, { type CreateRoleRequest, type Privilege } from "../../../api/admin/Roles/roles";
-import type { Role } from "../../../types/Role";
+// import roleApi, { type CreateRoleRequest, type Privilege } from "../../../api/admin/Roles/roles";
+// import type { Role } from "../../../types/Role";
 import DeleteRoleModal from "../../../components/Roles/DeleteRoleModal";
 import AddRoleModal from "../../../components/Roles/AddRoleModal";
 import EditRoleModal from "../../../components/Roles/EditRoleModal";
@@ -16,6 +16,8 @@ import {
   InputAdornment
  
 } from "@mui/material";
+import Pagination from "../../../components/users/Pagination";
+import { Tooltip } from "@mui/material"; // if you’re using MUI, otherwise use your own tooltip
 
 import {
   Add as AddIcon,
@@ -26,9 +28,9 @@ import {
 } from "@mui/icons-material";
 
 const Roles = () => {
-  const [roles, setRoles] = useState<Role[]>([]);
-  const [privileges, setPrivileges] = useState<Privilege[]>([]);
-  const [filteredRoles, setFilteredRoles] = useState<Role[]>([]);
+  const [roles, setRoles] = useState<Role[string|null]>([]);
+  const [privileges, setPrivileges] = useState<Privilege[string|null]>([]);
+  const [filteredRoles, setFilteredRoles] = useState<Role[string|null]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
   const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
@@ -37,25 +39,6 @@ const Roles = () => {
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [editRoleData, setEditRoleData] = useState<Role | null>(null);
 
-//    interface Role {
-//   id: number;
-//   name: string;
-//   description: string;
-//   createdAt: string;
-//   status?: string; // Add optional 'status' if you want to use it
-//   privileges?: string[];
-// }
-
-// /**
-//  * @typedef {Object} Role
-//  * @property {number} id
-//  * @property {string} name
-//  * @property {string} description
-//  * @property {string} createdAt
-//  * @property {string=} status
-//  * @property {string[]=} privileges
-//  */
-  // Fetch roles
   useEffect(() => {
     // Load roles and privileges in parallel
     Promise.allSettled([roleApi.getRoles(), roleApi.getPrivileges()])
@@ -93,8 +76,22 @@ const Roles = () => {
 
   const selectedRole = roles.find((r) => r.id === selectedRoleId);
   const isProtectedRole = selectedRole ? (selectedRole.name || '').toLowerCase() === 'superadmin' : false;
+const [page, setPage] = useState(1);
+const [pageSize, setPageSize] = useState(10);
 
-  const formatDate = (value: string) => {
+const total = filteredRoles.length;
+const totalPages = Math.max(1, Math.ceil(total / pageSize));
+
+useEffect(() => {
+  if (page > totalPages) setPage(totalPages);
+}, [totalPages, page]);
+
+const pageData = useMemo(() => {
+  const start = (page - 1) * pageSize;
+  return filteredRoles.slice(start, start + pageSize);
+}, [filteredRoles, page, pageSize]);
+
+  const formatDate = (value) => {
     if (!value) return '';
     const d = new Date(value);
     if (!isNaN(d.getTime())) {
@@ -105,7 +102,7 @@ const Roles = () => {
   };
 
   // Menu handlers
-  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>, id: number) => {
+  const handleMenuOpen = (event, id) => {
     setMenuAnchor(event.currentTarget);
     setSelectedRoleId(id);
   };
@@ -136,23 +133,6 @@ const handleEdit = () => {
     setMenuAnchor(null);
   };
 
-// const handleConfirmDelete = async () => {
-//   if (selectedRoleId) {
-//     try {
-//       await authApi.deleteRole(selectedRoleId);
-//       const updatedRoles = await authApi.getRoles();
-//       setRoles(updatedRoles);
-//       setFilteredRoles(updatedRoles);
-//     } catch (error) {
-//       console.error("Failed to delete role:", error);
-//       alert("Failed to delete role. Please try again.");
-//     } finally {
-//       setDeleteDialogOpen(false);
-//       setSelectedRoleId(null);
-//     }
-//   }
-// };
-
 const handleConfirmDelete = async () => {
   if (selectedRoleId) {
     try {
@@ -171,120 +151,115 @@ const handleConfirmDelete = async () => {
   setSelectedRoleId(null); // ✅ clear only after finishing
 };
 
-
-
-  // Add Role Handlers
-  // const handleAddNewRole = async () => {
-  //   if (!roleName.trim()) {
-  //     alert("Role name is required");
-  //     return;
-  //   }
-
-  //   try {
-  //     const newRole: Role = {
-  //       id: Date.now(),
-  //       name: roleName,
-  //       description,
-  //       createdAt: new Date().toISOString(),
-  //     };
-
-  //     await roleApi.addRole(newRole);
-  //     setRoles((prev) => [newRole, ...prev]);
-  //     setRoleName("");
-  //     setDescription("");
-  //     setAddDialogOpen(false);
-  //   } catch (error) {
-  //     console.error("Failed to add role", error);
-  //     alert("Failed to add role.");
-  //   }
-  // };
-
   return (
     <div className="p-6">
-      {/* Top Controls */}
-      <div className="flex justify-between items-center mb-4">
-        {/* Search */}
-        <InputBase
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search roles..."
-          startAdornment={
-            <InputAdornment position="start">
-              <SearchIcon sx={{ color: "#9CA3AF", marginRight: "0.25rem" }} />
-            </InputAdornment>
-          }
-         sx={{
-            width: "33%",
-            height: "48px",
-            border: "1px solid #3CA32B",
-            borderRadius: "8px",
-            px: 2,
-            fontSize: "0.875rem",
-            fontFamily: "'Inter Tight', sans-serif",
-            color: "#000",
-            backgroundColor: "#fff",
-            "& input::placeholder": {
-              color: "#9CA3AF",
-              opacity: 1,
-            },
-            "&:focus-within": {
-              boxShadow: "0px 0px 0px 4px rgba(60, 163, 43, 0.25)",
-              borderColor: "#3CA32B",
-            },
-            transition: "box-shadow 0.2s ease, border-color 0.2s ease",
-          }}
-        />
+   {/* Top Controls */}
+<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2 sm:gap-3">
+  {/* Search bar */}
+  <div className="w-full sm:w-auto">
+    <InputBase
+      value={searchTerm}
+      onChange={(e) => setSearchTerm(e.target.value)}
+      placeholder="Search roles..."
+      startAdornment={
+        <InputAdornment position="start">
+          <SearchIcon sx={{ color: "#9CA3AF", marginRight: "0.25rem" }} />
+        </InputAdornment>
+      }
+      sx={{
+        width: "100%",
+        height: "48px",
+        border: "1px solid #3CA32B",
+        borderRadius: "8px",
+        px: 2,
+        fontSize: "0.875rem",
+        fontFamily: "'Inter Tight', sans-serif",
+        color: "#000",
+        backgroundColor: "#fff",
+        "& input::placeholder": {
+          color: "#9CA3AF",
+          opacity: 1,
+        },
+        "&:focus-within": {
+          boxShadow: "0px 0px 0px 4px rgba(60, 163, 43, 0.25)",
+          borderColor: "#3CA32B",
+        },
+        transition: "box-shadow 0.2s ease, border-color 0.2s ease",
+      }}
+    />
+  </div>
+<div className="flex justify-center sm:justify-end w-full sm:w-auto">
+  <Button
+    variant="contained"
+    onClick={() => setAddDialogOpen(true)}
+    startIcon={<AddIcon fontSize="small" />}
+    sx={{
+      backgroundColor: "#3CA32B",
+      color: "#fff",
+      fontFamily: "'Inter Tight', sans-serif",
+      borderRadius: "0.5rem",
+      textTransform: "none",
+      px: { xs: 2, sm: 3 }, // smaller padding on mobile
+      py: { xs: 1, sm: 1.5 },
+      fontSize: { xs: "0.75rem", sm: "0.875rem" }, // smaller text on mobile
+      "&:hover": {
+        backgroundColor: "#349826",
+      },
+    }}
+  >
+    Add New Role
+  </Button>
+</div>
 
-        {/* Add New Role Button */}
-        <Button
-          variant="contained"
-          onClick={() => setAddDialogOpen(true)}
-          startIcon={<AddIcon />}
-          sx={{
-            backgroundColor: "#3CA32B",
-            color: "#fff",
-            fontFamily: "'Inter Tight', sans-serif",
-            borderRadius: "0.5rem",
-            textTransform: "none",
-            "&:hover": {
-              backgroundColor: "#349826",
-            },
-          }}
-        >
-          Add New Role
-        </Button>
-      </div>
+</div>
+
 
       {/* Table */}
-      <ReusableTable
-        columns={[
-          { label: "#", key: "id" },
-          { label: "Role Title", key: "name" },
-          { label: "Remark", key: "description" },
-          { label: "Privileges", key: "privileges" },
-          { label: "Added on", key: "createdAt" },
-          { label: "Actions", key: "actions", align: "center" },
-        ]}
-        data={filteredRoles}
-        renderRow={(row: Role, index: number) => (
-          <tr key={row.id ?? `${row.name}-${index}`}>
-            <td className="px-4 py-2">{index + 1}</td>
-            <td className="px-4 py-2">{row.name}</td>
-            <td className="px-4 py-2">{row.description}</td>
-            <td className="px-4 py-2">
-              {Array.isArray(row.privileges) && row.privileges.length > 0
-                ? row.privileges.join(", ")
-                : <span className="text-gray-400 text-sm italic">No privileges</span>}
-            </td>
-            <td className="px-4 py-2">{formatDate(row.createdAt)}</td>
-            <td className="px-4 py-2 text-center">
-              <IconButton onClick={(e) => handleMenuOpen(e, row.id)}>
-                <MoreVertIcon />
-              </IconButton>
-            </td>
-          </tr>
-        )}
-      />
+     <ReusableTable
+  columns={[
+    { label: "#", key: "id" },
+    { label: "Role Title", key: "name" },
+    { label: "Remark", key: "description" },
+    { label: "Privileges", key: "privileges" },
+    { label: "Added on", key: "createdAt" },
+    { label: "Actions", key: "actions", align: "center" },
+  ]}
+  data={pageData}   // ✅ use paginated data
+  stickyLastColumn={true}
+  renderRow={(row, index) => (
+    <tr key={row.id ?? `${row.name}-${index}`}>
+      <td className="px-4 py-2">{(page - 1) * pageSize + index + 1}</td>
+      <td className="px-4 py-2">{row.name}</td>
+      <td className="px-4 py-2">{row.description}</td>
+
+<td className="px-4 py-2">
+  <div className="max-w-[220px] truncate">
+    {Array.isArray(row.privileges) && row.privileges.length > 0 ? (
+      <Tooltip
+        title={row.privileges.join(", ")}
+        arrow
+        enterTouchDelay={0}      // show instantly on tap (mobile)
+        leaveTouchDelay={3000}   
+      >
+        <span className="block truncate cursor-pointer text-gray-800">
+          {row.privileges.join(", ")}
+        </span>
+      </Tooltip>
+    ) : (
+      <span className="text-gray-400 text-sm italic">No privileges</span>
+    )}
+  </div>
+</td>
+
+      <td className="px-4 py-2">{formatDate(row.createdAt)}</td>
+      <td className="px-4 py-2 text-center sticky-action-cell">
+        <IconButton onClick={(e) => handleMenuOpen(e, row.id)}>
+          <MoreVertIcon />
+        </IconButton>
+      </td>
+    </tr>
+  )}
+/>
 
 
       {/* Menu */}
@@ -309,19 +284,29 @@ const handleConfirmDelete = async () => {
         onDeleted={handleConfirmDelete}
         roleId={selectedRoleId}
       />
+       <Pagination
+        page={page}
+        pageSize={pageSize}
+        total={total}
+        onPageChange={setPage}
+        onPageSizeChange={(s) => {
+          setPageSize(s);
+          setPage(1);
+        }}
+      />
 
  {/* Add Role Modal */}
       <AddRoleModal
         open={addDialogOpen}
         onClose={() => setAddDialogOpen(false)}
-        onSubmit={async (data: { name: string; description: string; privileges?: string[] }) => {
-          const payload: CreateRoleRequest = {
+        onSubmit={async (data) => {
+          const payload = {
             roleName: data.name,
             roleDescription: data.description,
             createdAt: new Date().toISOString(),
             privilegeIds: (data.privileges || [])
               .map((pName) => privileges.find((p) => p.name === pName)?.id)
-              .filter((id): id is number => typeof id === 'number'),
+              .filter((id) => typeof id === 'number'),
           };
           try {
             const result = await roleApi.createRole(payload);
@@ -343,7 +328,7 @@ const handleConfirmDelete = async () => {
               setFilteredRoles((prev) => [newRole, ...prev]);
             }
             setAddDialogOpen(false);
-          } catch (e: any) {
+          } catch (e) {
             console.error("Failed to create role:", e);
             alert(e?.message || 'Failed to create role');
           }
@@ -358,7 +343,7 @@ const handleConfirmDelete = async () => {
           setEditRoleData(null);
         }}
         role={editRoleData}
-        onSubmit={(updatedData: Role) => {
+        onSubmit={(updatedData) => {
           if (!editRoleData) return;
 
           const updatedRole = {

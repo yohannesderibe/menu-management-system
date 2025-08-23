@@ -9,7 +9,7 @@ const LoadingScreen: React.FC = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       navigate("/menu_dashboard");
-    }, 10000);
+    }, 7000);
     return () => clearTimeout(timer);
   }, [navigate]);
 

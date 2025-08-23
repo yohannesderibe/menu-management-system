@@ -1,16 +1,27 @@
 // src/components/users/UserRow.tsx
-import React, { useState } from "react";
-// import { TableRow, TableCell, Avatar } from "@mui/material";
-// import type { User, fullName } from "../../types/user";
-// import type User from "@/types/user";
-import { TableRow, TableCell, Avatar, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Button } from "@mui/material";
-import DriveFileRenameOutlineIcon from '@mui/icons-material/DriveFileRenameOutline'; 
-// import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';  
-import DisabledByDefaultIcon from '@mui/icons-material/DisabledByDefault'; 
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'; 
-import MoreVertIcon from '@mui/icons-material/MoreVert';
+import React from "react";
+import {
+  TableRow,
+  TableCell,
+  Avatar,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Button,
+  Menu,
+  MenuItem,
+  ListItemIcon,
+  ListItemText,
+  styled
+} from "@mui/material";
+import DriveFileRenameOutlineIcon from "@mui/icons-material/DriveFileRenameOutline";
+import DisabledByDefaultIcon from "@mui/icons-material/DisabledByDefault";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 
-  interface User {
+interface User {
   id: string;
   firstName: string;
   lastName: string;
@@ -24,23 +35,67 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
   address?: string;
 }
 
- const fullName = (u: User) => `${u.firstName} ${u.lastName}`;
+const fullName = (u: User) => `${u.firstName} ${u.lastName}`;
 
 interface Props {
   user: User;
-  index: number;
   onEdit: (u: User) => void;
   onToggleStatus: (id: string) => void;
   onDelete: (id: string) => void;
 }
 
-const UserRow: React.FC<Props> = ({ user, onEdit, onToggleStatus, onDelete }) => {
-  const [openMenu, setOpenMenu] = useState(false);
-    const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+// Styled components for customizing the menu
+const StyledMenu = styled(Menu)({
+  '& .MuiPaper-root': {
+    minWidth: '140px',
+    borderRadius: '6px',
+    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.15)',
+  },
+});
 
-     const handleDeleteClick = () => {
+const StyledMenuItem = styled(MenuItem)({
+  padding: '6px 12px',
+  '& .MuiListItemIcon-root': {
+    minWidth: '36px',
+  },
+});
+
+// Custom CSS classes for colors
+const menuItemStyles = {
+  edit: {
+    color: '#757575', // Light grey
+    iconColor: '#757575'
+  },
+  markInactive: {
+    color: '#ed6c02', // Yellow/Orange
+    iconColor: '#ed6c02'
+  },
+  markActive: {
+    color: '#d32f2f', // Red
+    iconColor: '#d32f2f'
+  },
+  delete: {
+    color: '#d32f2f', // Red
+    iconColor: '#d32f2f'
+  }
+};
+
+const UserRow: React.FC<Props> = ({ user, onEdit, onToggleStatus, onDelete }) => {
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const menuOpen = Boolean(anchorEl);
+
+  const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleMenuClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleDeleteClick = () => {
     setIsDeleteDialogOpen(true);
-    setOpenMenu(false);
+    handleMenuClose();
   };
 
   const handleConfirmDelete = () => {
@@ -48,85 +103,145 @@ const UserRow: React.FC<Props> = ({ user, onEdit, onToggleStatus, onDelete }) =>
     onDelete(user.id);
   };
 
-
-
   return (
     <>
-    <TableRow hover key={user.id} className="align-middle">
-      <TableCell>
-        <div className="flex items-center gap-3">
-          <Avatar alt={user.firstName} src={user.avatarUrl} />
-          <div>
-            <div className="font-semibold">{fullName(user)}</div>
-            <div className="text-xs text-gray-500">{user.username}</div>
-          </div>
-        </div>
-      </TableCell>
-
-      <TableCell>{user.role}</TableCell>
-      <TableCell>{user.phone}</TableCell>
-      <TableCell>{user.email}</TableCell>
-      <TableCell>{new Date(user.createdAt).toLocaleDateString()}</TableCell>
-      <TableCell>
-        <span className={`px-2 py-1 rounded text-xs ${user.status === "Active" ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-700"}`}>
-          {user.status}
-        </span>
-      </TableCell>
-
-      <TableCell align="right">
-        <div className="relative inline-block text-left">
-          <button
-            onClick={() => setOpenMenu((s) => !s)}
-            className="p-1 rounded hover:bg-gray-100"
-            aria-label="actions"
-          >
-           <MoreVertIcon fontSize="medium"/>
-          </button>
-
-          {openMenu && (
-            <div className="absolute right-0 mt-2 w-44 bg-white  rounded shadow-md z-10">
-              <button
-                onClick={() => { setOpenMenu(false); onEdit(user); }}
-                className="w-full text-left px-4 py-2 hover:bg-gray-50 text-gray-500 "
-              >
-                <DriveFileRenameOutlineIcon fontSize="small"/>
-                Edit User
-              </button>
-              <button
-          
-                onClick={() => { setOpenMenu(false); onToggleStatus(user.id); }}
-                className="w-full text-left px-4 py-2 hover:bg-gray-50 text-yellow-500"
-              >
-                < DisabledByDefaultIcon  fontSize="small"/>
-                {user.status === "Active" ? "Mark as Inactive" : "Mark as Active"}
-              </button>
-              <button
-                // onClick={() => { setOpenMenu(false); onDelete(user.id); }}
-               onClick={handleDeleteClick}
-                className="w-full text-left px-4 py-2 hover:bg-gray-50 text-red-600"
-              > 
-              <DeleteOutlineIcon fontSize="small" />
-                Delete User
-              </button>
+      <TableRow hover key={user.id} className="align-middle">
+        <TableCell>
+          <div className="flex items-center gap-3">
+            <Avatar alt={user.firstName} src={user.avatarUrl} />
+            <div>
+              <div className="font-semibold">{fullName(user)}</div>
+              <div className="text-xs text-gray-500">{user.username}</div>
             </div>
-          )}
-        </div>
-      </TableCell>
-    </TableRow>
+          </div>
+        </TableCell>
 
-        {/* Delete Confirmation Dialog */}
+        <TableCell>{user.role}</TableCell>
+        <TableCell>{user.phone}</TableCell>
+        <TableCell>{user.email}</TableCell>
+        <TableCell>{new Date(user.createdAt).toLocaleDateString()}</TableCell>
+        <TableCell>
+          <span
+            className={`px-2 py-1 rounded text-xs ${
+              user.status === "Active"
+                ? "bg-green-100 text-green-800"
+                : "bg-gray-100 text-gray-700"
+            }`}
+          >
+            {user.status}
+          </span>
+        </TableCell>
+
+        <TableCell
+          align="right"
+          style={{
+            position: "sticky",
+            right: 0,
+            backgroundColor: "white",
+            zIndex: 10,
+            boxShadow: "-2px 0 4px rgba(0, 0, 0, 0.1)",
+          }}
+        >
+        <button
+  onClick={handleMenuClick}
+  className="p-1 rounded hover:bg-gray-100"
+  aria-label="actions"
+  aria-controls={menuOpen ? "user-menu" : undefined}
+  aria-haspopup="menu"
+  aria-expanded={menuOpen}   // ✅ boolean instead of "true"/undefined
+>
+  <MoreVertIcon fontSize="medium" />
+</button>
+
+
+          <StyledMenu
+            id="user-menu"
+            anchorEl={anchorEl}
+            open={menuOpen}
+            onClose={handleMenuClose}
+            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+            transformOrigin={{ vertical: "top", horizontal: "right" }}
+            MenuListProps={{
+              'aria-labelledby': 'user-actions-button',
+            }}
+          >
+            <StyledMenuItem
+              onClick={() => {
+                handleMenuClose();
+                onEdit(user);
+              }}
+              style={{ color: menuItemStyles.edit.color }}
+            >
+              <ListItemIcon>
+                <DriveFileRenameOutlineIcon 
+                  fontSize="small" 
+                  style={{ color: menuItemStyles.edit.iconColor }} 
+                />
+              </ListItemIcon>
+              <ListItemText 
+                primary="Edit User" 
+                primaryTypographyProps={{ fontSize: '14px' }} 
+              />
+            </StyledMenuItem>
+
+            <StyledMenuItem
+              onClick={() => {
+                handleMenuClose();
+                onToggleStatus(user.id);
+              }}
+              style={{ 
+                color: user.status === "Active" 
+                  ? menuItemStyles.markInactive.color 
+                  : menuItemStyles.markActive.color 
+              }}
+            >
+              <ListItemIcon>
+                <DisabledByDefaultIcon 
+                  fontSize="small" 
+                  style={{ 
+                    color: user.status === "Active" 
+                      ? menuItemStyles.markInactive.iconColor 
+                      : menuItemStyles.markActive.iconColor 
+                  }} 
+                />
+              </ListItemIcon>
+              <ListItemText 
+                primary={user.status === "Active" ? "Mark as Inactive" : "Mark as Active"} 
+                primaryTypographyProps={{ fontSize: '14px' }}
+              />
+            </StyledMenuItem>
+
+            <StyledMenuItem 
+              onClick={handleDeleteClick} 
+              style={{ color: menuItemStyles.delete.color }}
+            >
+              <ListItemIcon>
+                <DeleteOutlineIcon 
+                  fontSize="small" 
+                  style={{ color: menuItemStyles.delete.iconColor }} 
+                />
+              </ListItemIcon>
+              <ListItemText 
+                primary="Delete User" 
+                primaryTypographyProps={{ fontSize: '14px' }}
+              />
+            </StyledMenuItem>
+          </StyledMenu>
+        </TableCell>
+      </TableRow>
+
+      {/* Delete Confirmation Dialog */}
       <Dialog
         open={isDeleteDialogOpen}
         onClose={() => setIsDeleteDialogOpen(false)}
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
-        <DialogTitle id="alert-dialog-title">
-          Confirm Delete
-        </DialogTitle>
+        <DialogTitle id="alert-dialog-title">Confirm Delete</DialogTitle>
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
-            Are you sure you want to delete {fullName(user)}? This action cannot be undone.
+            Are you sure you want to delete {fullName(user)}? This action cannot
+            be undone.
           </DialogContentText>
         </DialogContent>
         <DialogActions>

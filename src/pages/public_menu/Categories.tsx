@@ -15,7 +15,7 @@ const Categories = () => {
         <div className="flex items-center space-x-2">
           <button
           aria-label="Back"
-            onClick={() => navigate(-1)}
+            onClick={() => navigate(`/menu_dashboard`)}
           className="back-button"
           >
             <ArrowBackIcon
@@ -27,12 +27,8 @@ const Categories = () => {
           </button>
 
           <div
-            sx={{
-              width: 89,
-              height: 22,
-              transform: "rotate(0deg)",
-              opacity: 1,
-            }}
+          className="w-[89px] h-[22px] rotate-0 opacity-100"
+
           >
             <h2
               className="categories-title"

@@ -6,7 +6,7 @@ import SpecialsSlider from "../../components/public_menu/SpecialsSlider";
 import FoodListSection from "../../components/public_menu/FoodListSection";
 import { useNavigate } from "react-router-dom";
 // import welcomeBackground from '../../assets/welcom.png';
-import companyLogo from '../../assets/campanylogo.png';
+// import companyLogo from '../../assets/campanylogo.png';
 import "./food-catagory.css"
 import "./font.css" // adjust path if needed
 
@@ -26,18 +26,18 @@ const Home = () => {
        className="welcome-container"
       >
         <div className="flex items-center space-x-2 sm:space-x-3">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden bg-white flex items-center justify-center">
+          {/* <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden bg-white flex items-center justify-center">
             <img
               src={companyLogo}
               alt="Company Logo"
               className="w-full h-full object-cover"
             />
-          </div>
+          </div> */}
           <div className="flex flex-col justify-start">
             <span
            className="text-[18px] sm:text-[24px] leading-[135%] font-bold w-[140px] sm:w-[233px] h-[24px] sm:h-[32px] px-1 font-playfair text-white"
             >
-              Welcome to Go Fresh
+              Welcome
             </span>
            <hr className="w-[180px] sm:w-[287px] border-t border-green-200 opacity-30 my-1 h-0" />
 
@@ -73,7 +73,7 @@ const Home = () => {
         action={
           <button
             onClick={() => navigate("/specials")}
-            className="text-[12px] sm:text-[14px] px-2 py-1 .btn-custom"
+            className="text-[12px] sm:text-[14px] px-2 py-1 btn-custom"
           >
             View All
           </button>

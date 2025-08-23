@@ -2,22 +2,8 @@ import  { useEffect, useState } from "react";
 import { fetchMerchants } from "../../../api/admin/MerchantTable";
 import  MerchantTable from "../../../components/table/merchantTable/MerchantTable";
 import { useNavigate } from "react-router-dom";
+import type { Merchant } from "../../../types/Merchant";
 // import { useLocation } from 'react-router-dom';
-
-// src/types/Merchant.ts
-export interface Merchant {
-  id: string;
-  imageUrl: string;
-  name: string;
-  contactPerson: string;
-  contactInfo: string;
-  addedOn: string;
-  status: "Active" | "Inactive";
-  phoneNumber: string;
-  email: string; 
-  fullName?: string;
-  mobilePhone?: string;
-}
 
 const MerchantDashboard = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -33,18 +19,7 @@ useEffect(() => {
     try {
       setLoading(true);
       const data = await fetchMerchants(1, 1000);
-      const transformed = data.items.map(item => ({
-        id: item.id,
-        imageUrl: item.imageUrl,
-        name: item.name,
-        contactPerson: item.contactPerson,
-        contactInfo: item.contactInfo || '',
-        phoneNumber: item.phoneNumber,
-        email: item.email,
-        addedOn: item.addedOn,
-        status: item.status,
-      }));
-      setAllMerchants(transformed);
+      setAllMerchants(data.items);
       setError(null);
     } catch (err) {
       console.error("❌ Failed to fetch merchants:", err);

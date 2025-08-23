@@ -79,11 +79,36 @@
 }
 
 .welcome-container {
-  @apply w-full max-w-md sm:max-w-lg md:max-w-xl h-[90px] sm:h-[111px] rounded-lg overflow-hidden flex items-center px-2 sm:px-3 mx-auto;
-  background-image: url('../../assets/welcom.png'); /* path to your image */
+  width: 100%;
+  max-width: 448px;
+  height: 90px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  margin-left: auto;
+  margin-right: auto;
+  background-image: url('../../assets/welcom.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+@media (min-width: 640px) {
+  .welcome-container {
+    max-width: 512px;
+    height: 111px;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .welcome-container {
+    max-width: 576px;
+  }
 }
 
 

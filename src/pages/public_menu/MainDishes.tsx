@@ -30,7 +30,7 @@ const MainDish = () => {
         {/* Left: Arrow + Title */}
         <div className="flex items-center space-x-2">
           <button
-            onClick={() => navigate(-1)}
+            onClick={() => navigate(`/menu_dashboard`)}
             aria-label="Go back"
            className="w-[16px] h-[12px] border border-transparent flex items-center justify-center"
 

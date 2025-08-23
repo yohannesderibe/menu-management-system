@@ -279,8 +279,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, role }) => 
           <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         )}
         <main
-          className={`flex-1 overflow-y-auto bg-gray-50 p-4 mt-16 ${
-            role === 'SuperAdmin' ? 'lg:ml-72' : ''
+          className={`flex-1 overflow-y-auto bg-gray-50 p-4  ${
+            role === 'SuperAdmin' ? 'md:ml-64' : ''
           }`}
         >
           {children}
